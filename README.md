@@ -17,6 +17,10 @@ Static build output: `dist/`. Compatible with Cloudflare Pages. No hosting adapt
 
 Repository: https://github.com/alphadogagency/Brockport-Smiles
 
+Review preview: https://brockport-smiles.adalandings.workers.dev/
+
+Cloudflare Workers Builds is connected to `main` in the Info agency account. Pushes to `main` build and update this review address; branch previews are enabled. The existing client domain is not connected to this Worker.
+
 The hosting configuration targets Cloudflare Workers Static Assets. It serves the existing static Astro output and preserves trailing slashes. Unknown paths return 404; they do not fall back to the homepage.
 
 For a Git-connected Worker, use the repository root, branch `main`, Node 24, build command `npm run build`, and deploy command `npx wrangler deploy`. The Worker name is `brockport-smiles`. Connect only the generated workers.dev review address at this stage. Production domain setup is a separate launch step.
