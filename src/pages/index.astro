@@ -1,0 +1,223 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/manrope';
+import Icon from '../components/Icon.astro';
+import '../styles/global.css';
+
+const live = 'https://brockportsmiles.com';
+const appointment = `${live}/contact/appointment-form/`;
+const directions = 'https://www.google.com/maps/dir/?api=1&destination=133+State+Street%2C+Brockport%2C+NY+14420';
+const title = 'Dentist in Brockport, NY | Brockport Smiles';
+const description = 'Comprehensive family, cosmetic, and sedation dentistry in Brockport, caring for local smiles since 1943. Visit us at 133 State Street and request an appointment.';
+const serviceLinks = [
+  ['One-Visit Dentistry', '/dental-care/one-visit-dentistry/'],
+  ['Dental Implants', '/dental-care/dental-implants/'],
+  ['Invisalign®', '/improve/invisalign/'],
+  ['Cosmetic Dentistry', '/dental-care/cosmetic-dentistry/'],
+  ['Sedation Dentistry', '/dental-care/sedation-dentistry/'],
+  ['Smile Makeovers', '/improve/smile-makeovers/'],
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Dentist', '@id': `${live}/#practice`,
+  name: 'Brockport Smiles', url: `${live}/`, telephone: '+15856376884',
+  image: `${live}/images/brockport-smiles-team.webp`,
+  logo: `${live}/images/brockport-smiles-logo.png`,
+  address: { '@type': 'PostalAddress', streetAddress: '133 State Street', addressLocality: 'Brockport', addressRegion: 'NY', postalCode: '14420', addressCountry: 'US' },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${live}/`} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${live}/`} />
+    <meta property="og:image" content={`${live}/images/brockport-smiles-team.webp`} />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip To Content</a>
+    <div class="utility-bar">
+      <a href={directions}><Icon name="pin" /> 133 State Street, Brockport, NY</a>
+      <span>Caring For Brockport Smiles Since 1943</span>
+      <a href="tel:+15856376884"><Icon name="phone" /> (585) 637-6884</a>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Brockport Smiles Home">
+          <img src="/images/brockport-smiles-logo.png" alt="Brockport Smiles — A Fresh Approach To Dentistry" width="720" height="276" fetchpriority="high" />
+        </a>
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <a href="#our-practice">Our Practice</a>
+          <a href="#dental-care">Dental Care</a>
+          <a href={`${live}/about-us/new-patients/`}>New Patients</a>
+          <a href="#visit">Visit Us</a>
+        </nav>
+        <a class="button button-small header-appointment" href={appointment}>Request An Appointment <Icon /></a>
+        <details class="mobile-menu">
+          <summary aria-label="Navigation Menu"><Icon name="menu" /><Icon name="close" /><span>Menu</span></summary>
+          <nav aria-label="Mobile Navigation">
+            <a href="#our-practice">Our Practice</a>
+            <a href="#dental-care">Dental Care</a>
+            <a href={`${live}/about-us/new-patients/`}>New Patients</a>
+            <a href="#visit">Visit Us</a>
+            <a class="button" href={appointment}>Request An Appointment <Icon /></a>
+            <a class="mobile-phone" href="tel:+15856376884"><Icon name="phone" />(585) 637-6884</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero container" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <h1 id="hero-heading">A Fresh<br />Approach To<br /><em>Dentistry.</em></h1>
+          <p>Comfortable, personal dental care.<br class="desktop-break" /> Right here in Brockport.</p>
+          <a class="button" href={appointment}>Request An Appointment <Icon /></a>
+          <a class="hero-call" href="tel:+15856376884">Or Call (585) 637-6884</a>
+        </div>
+        <figure class="hero-portrait portrait-thaney">
+          <div class="portrait-frame"><img src="/images/dr-maxwell-thaney.webp" alt="Dr. Maxwell Thaney, dentist at Brockport Smiles" width="720" height="1080" fetchpriority="high" /></div>
+          <figcaption><a href={`${live}/staff/maxwell-thaney-dds/`}>Dr. Maxwell Thaney <Icon /></a></figcaption>
+        </figure>
+        <figure class="hero-portrait portrait-barber">
+          <div class="portrait-frame"><img src="/images/dr-lindsey-barber.webp" alt="Dr. Lindsey Barber, dentist at Brockport Smiles" width="720" height="1080" fetchpriority="high" /></div>
+          <figcaption><a href={`${live}/staff/lindsey-barber-dds/`}>Dr. Lindsey Barber <Icon /></a></figcaption>
+        </figure>
+        <div class="hero-bottom"><span>Family, Cosmetic &amp; Sedation Dentistry</span><a href="#our-practice">Get To Know Us <Icon class="arrow-down" /></a></div>
+      </section>
+
+      <section class="practice-section section-space" id="our-practice" aria-labelledby="practice-heading">
+        <div class="container">
+          <div class="section-intro" data-reveal>
+            <h2 id="practice-heading">Good People.<br />Great Care.</h2>
+            <div class="intro-copy"><p>We’ve been caring for Brockport smiles since 1943. And it still starts the same way: getting to know you.</p><p>From a routine visit to a whole new smile, our team brings experience, compassion, and a personal touch to your care.</p><a class="text-link" href={`${live}/staff/your-team/`}>Meet Your Team <Icon /></a></div>
+          </div>
+          <figure class="team-photo" data-reveal="up"><img src="/images/brockport-smiles-team.webp" alt="The Brockport Smiles team together in a leafy garden" width="1600" height="776" loading="lazy" decoding="async" /></figure>
+          <div class="doctors-layout" data-reveal>
+            <h2>Meet Your<br />Dentists.</h2>
+            <div class="doctor-bios">
+              <article><h3><a href={`${live}/staff/maxwell-thaney-dds/`}>Dr. Maxwell Thaney <Icon /></a></h3><p>Brockport Smiles owner, committed to continued education and modern dental technology.</p></article>
+              <article><h3><a href={`${live}/staff/lindsey-barber-dds/`}>Dr. Lindsey Barber <Icon /></a></h3><p>A New York native with a gentle, patient-first approach to dental care.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="care-section section-space container" id="dental-care" aria-labelledby="care-heading">
+        <div class="section-intro care-intro" data-reveal>
+          <h2 id="care-heading">Comprehensive<br />Dental Care.</h2>
+          <p>Comprehensive dental care, with your comfort at the center. Find the care you need and the smile you have in mind.</p>
+        </div>
+        <a class="care-feature family-feature" href={`${live}/dental-care/familygeneral-dentistry/`} data-reveal="left">
+          <h3>Family &amp;<br />General Dentistry.</h3>
+          <p>Thoughtful, everyday dentistry<br />for you and your family.</p>
+          <span class="circle-arrow"><Icon /></span>
+        </a>
+        <div class="service-list" data-reveal>
+          {serviceLinks.map(([name, path]) => <a href={`${live}${path}`}>{name}<Icon /></a>)}
+        </div>
+      </section>
+
+      <section class="new-patients-section container section-space" aria-labelledby="welcome-heading">
+        <div class="welcome-panel" data-reveal="up">
+          <div class="welcome-copy">
+            <h2 id="welcome-heading">A Fresh Start.<br /><em>No Judgment.</em></h2>
+            <p>It’s okay if it’s been a while. Our “No Judgment Zone” is a place to feel comfortable, ask questions, and take the next step at your own pace.</p>
+            <p>We’re here to listen and help you feel at home.</p>
+            <a class="button" href={`${live}/about-us/new-patients/`}>Your First Visit <Icon /></a>
+            <div class="patient-links"><a href={`${live}/about-us/forms/`}>Patient Forms</a><a href={`${live}/savings-plan/`}>Membership Savings Plan</a></div>
+          </div>
+          <div class="welcome-photo"><img src="/images/state-street-office.webp" alt="Warm wood finishes and a bright hallway in the new Brockport Smiles office" width="900" height="1350" loading="lazy" decoding="async" /></div>
+        </div>
+      </section>
+
+      <section class="testimonial-section container section-space" aria-label="A Patient's Experience" data-reveal>
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote><p>I felt valued, cared for and<br class="desktop-break" /> completely listened to.</p><footer>Taylor <span>·</span> Google Review</footer></blockquote>
+        <a class="text-link" href={`${live}/reviews/`}>More Patient Stories <Icon /></a>
+      </section>
+
+      <section class="visit-section section-space" id="visit" aria-labelledby="visit-heading">
+        <div class="container visit-layout">
+          <div class="visit-photo" data-reveal="left"><img src="/images/state-street-welcome.webp" alt="Comfortable lounge seating and a stone fireplace at Brockport Smiles on State Street" width="1440" height="960" loading="lazy" decoding="async" /></div>
+          <div class="visit-copy" data-reveal="right">
+            <h2 id="visit-heading">Make Yourself<br /><em>At Home.</em></h2>
+            <p>Same familiar faces. A fresh space to smile.<br />Visit us at our new State Street office.</p>
+            <address><a href={directions}>133 State Street<br />Brockport, NY 14420</a></address>
+            <a class="visit-phone" href="tel:+15856376884">(585) 637-6884</a>
+            <div class="visit-actions"><a class="button" href={appointment}>Request An Appointment <Icon /></a><a class="text-link" href={directions}>Get Directions <Icon /></a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand"><a href="/" aria-label="Brockport Smiles Home"><img src="/images/brockport-smiles-logo.png" alt="Brockport Smiles" width="720" height="280" loading="lazy" /></a><p>A fresh approach to dentistry.<br />A part of Brockport since 1943.</p></div>
+        <nav aria-label="Practice Links"><h2>Our Practice</h2><a href={`${live}/staff/`}>Meet The Doctors</a><a href={`${live}/staff/your-team/`}>Meet The Team</a><a href={`${live}/portfolio/office-tour/`}>Our Office</a><a href={`${live}/portfolio/community/`}>In The Community</a><a href={`${live}/reviews/`}>Patient Reviews</a></nav>
+        <nav aria-label="Patient Links"><h2>For Patients</h2><a href={`${live}/about-us/new-patients/`}>Your First Visit</a><a href={`${live}/about-us/forms/`}>Patient Forms</a><a href={`${live}/about-us/payment/`}>Payment &amp; Insurance</a><a href={`${live}/savings-plan/`}>Savings Plan</a><a href="https://brckprtsmls.securepayments.cardpointe.com/pay">Pay Online</a></nav>
+        <nav aria-label="More Practice Links"><h2>Stay Connected</h2><a href={`${live}/contact/contact-form/`}>Contact Us</a><a href={`${live}/blog/`}>Our Blog</a><a href={`${live}/products/`}>Recommended Products</a><a href="https://www.instagram.com/brockportsmiles/">Instagram</a><a href={`${live}/careers/`}>Join Our Team</a></nav>
+      </div>
+      <div class="container footer-bottom"><p>© {new Date().getFullYear()} Brockport Smiles</p><div><a href={`${live}/privacy/`}>Privacy Policy</a><a href={`${live}/accessibility/`}>Accessibility</a><button id="privacy-settings" hidden>Cookie Preferences</button></div><a class="agency-credit" href="https://alphadogdentalmarketing.com">Dental Marketing by Alpha Dog Dental</a></div>
+    </footer>
+
+    <aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden>
+      <h2 id="cookie-heading">Your Privacy, Your Choice.</h2>
+      <p>Choose whether to allow optional cookies. Essential site features stay available either way. <a href={`${live}/privacy/`}>Privacy Policy</a></p>
+      <div><button class="cookie-button" data-consent="rejected">Reject Optional</button><button class="cookie-button cookie-accept" data-consent="accepted">Accept Optional</button></div>
+    </aside>
+
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+      });
+      document.addEventListener('click', event => {
+        if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+      });
+      matchMedia('(min-width: 1050px)').addEventListener('change', event => { if (event.matches && menu) menu.open = false; });
+
+      const notice = document.querySelector<HTMLElement>('#cookie-notice');
+      const preferences = document.querySelector<HTMLButtonElement>('#privacy-settings');
+      const consentKey = 'brockport-smiles-cookie-preference-v1';
+      let returningFocus = false;
+      if (notice && preferences) {
+        preferences.hidden = false;
+        let saved = '';
+        try { saved = localStorage.getItem(consentKey) || ''; } catch { /* Private browsing can block storage; controls still work. */ }
+        notice.hidden = ['accepted', 'rejected'].includes(saved);
+        preferences.addEventListener('click', () => { notice.hidden = false; returningFocus = true; notice.querySelector<HTMLButtonElement>('button')?.focus(); });
+        notice.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(button => button.addEventListener('click', () => {
+          const choice = button.dataset.consent!;
+          try { localStorage.setItem(consentKey, choice); } catch { /* The in-session choice still closes the notice. */ }
+          // No optional scripts are loaded. Future integrations must check this preference before loading.
+          notice.hidden = true;
+          if (returningFocus) preferences.focus();
+        }));
+      }
+
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const groups = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        const show = (element: HTMLElement) => { element.classList.remove('reveal-pending'); observer.unobserve(element); };
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) show(entry.target as HTMLElement); }), { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+        groups.forEach(group => { if (group.getBoundingClientRect().top > innerHeight + 20) { group.classList.add('reveal-pending'); observer.observe(group); } });
+        document.addEventListener('focusin', event => { if (event.target instanceof Element) { const group = event.target.closest<HTMLElement>('[data-reveal]'); if (group) show(group); } });
+        motion.addEventListener('change', event => { if (event.matches) { groups.forEach(show); observer.disconnect(); } });
+        window.addEventListener('beforeprint', () => groups.forEach(show));
+      }
+    </script>
+  </body>
+</html>
