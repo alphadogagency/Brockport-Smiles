@@ -11,12 +11,19 @@ const directions = 'https://www.google.com/maps/dir/?api=1&destination=133+State
 const title = 'Dentist in Brockport, NY | Brockport Smiles';
 const description = 'Comprehensive family, cosmetic, and sedation dentistry in Brockport, caring for local smiles since 1943. Visit us at 133 State Street and request an appointment.';
 const serviceLinks = [
-  ['One-Visit Dentistry', '/dental-care/one-visit-dentistry/'],
   ['Dental Implants', '/dental-care/dental-implants/'],
+  ['One-Visit Dentistry', '/dental-care/one-visit-dentistry/'],
   ['Invisalign®', '/improve/invisalign/'],
   ['Cosmetic Dentistry', '/dental-care/cosmetic-dentistry/'],
   ['Sedation Dentistry', '/dental-care/sedation-dentistry/'],
   ['Smile Makeovers', '/improve/smile-makeovers/'],
+];
+const hours = [
+  ['Monday', '8:00 AM to 5:00 PM'],
+  ['Tuesday', '7:30 AM to 4:30 PM'],
+  ['Wednesday', '7:30 AM to 4:30 PM'],
+  ['Thursday', '7:30 AM to 4:30 PM'],
+  ['Friday, Saturday, Sunday', 'Closed'],
 ];
 const schema = {
   '@context': 'https://schema.org', '@type': 'Dentist', '@id': `${live}/#practice`,
@@ -24,6 +31,11 @@ const schema = {
   image: `${live}/images/brockport-smiles-team.webp`,
   logo: `${live}/images/brockport-smiles-logo.png`,
   address: { '@type': 'PostalAddress', streetAddress: '133 State Street', addressLocality: 'Brockport', addressRegion: 'NY', postalCode: '14420', addressCountry: 'US' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '08:00', closes: '17:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday'], opens: '07:30', closes: '16:30' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['https://schema.org/Friday', 'https://schema.org/Saturday', 'https://schema.org/Sunday'], opens: '00:00', closes: '00:00' },
+  ],
 };
 ---
 <!doctype html>
@@ -104,6 +116,21 @@ const schema = {
             <div class="intro-copy"><p>We’ve been caring for Brockport smiles since 1943. And it still starts the same way: getting to know you.</p><p>From a routine visit to a whole new smile, our team brings experience, compassion, and a personal touch to your care.</p><a class="text-link" href={`${live}/staff/your-team/`}>Meet Your Team <Icon /></a></div>
           </div>
           <figure class="team-photo" data-reveal="up"><img src="/images/brockport-smiles-team.webp" alt="The Brockport Smiles team together in a leafy garden" width="1600" height="776" loading="lazy" decoding="async" /></figure>
+          <div class="practice-film" data-reveal>
+            <figure>
+              <video controls playsinline preload="none" poster="/images/our-approach-poster.webp" width="1280" height="720" aria-label="Dr. Maxwell Thaney on the Brockport Smiles approach" aria-describedby="film-description">
+                <source src="/videos/our-approach.mp4" type="video/mp4" />
+                <track kind="captions" src="/videos/our-approach.en.vtt" srclang="en" label="English" default />
+                <p><a href="/videos/our-approach.mp4">Watch The Video</a> or read the transcript below.</p>
+              </video>
+              <figcaption>Dr. Maxwell Thaney On Our Approach To Care</figcaption>
+            </figure>
+            <div class="film-copy">
+              <h3>Your Story<br /> Comes First.</h3>
+              <p id="film-description">Hear Dr. Thaney share what personal care means at Brockport Smiles.</p>
+              <details class="video-transcript"><summary>Read The Video Transcript</summary><div><p>Dr. Thaney: “And so I just wanted to make sure—I wanted you to find a home. And that was more important to me. And then our commitment was just we’re going to continue to grow and learn and understand more so that as you grow and change and evolve through the seasons, we’re going to be ready to help you with your next problem.”</p><p class="visual-description">In this video, Dr. Thaney sits in front of a light brick wall and speaks directly about the practice’s approach to care.</p></div></details>
+            </div>
+          </div>
           <div class="doctors-layout" data-reveal>
             <h2>Meet Your<br />Dentists.</h2>
             <div class="doctor-bios">
@@ -117,7 +144,7 @@ const schema = {
       <section class="care-section section-space container" id="dental-care" aria-labelledby="care-heading">
         <div class="section-intro care-intro" data-reveal>
           <h2 id="care-heading">Comprehensive<br />Dental Care.</h2>
-          <p>Comprehensive dental care, with your comfort at the center. Find the care you need and the smile you have in mind.</p>
+          <div class="care-description"><p>Comprehensive dental care, with your comfort at the center. Find the care you need and the smile you have in mind.</p><p>From family visits to dental implants, full-arch restorations, and veneers, we’re here for your smile.</p></div>
         </div>
         <a class="care-feature family-feature" href={`${live}/dental-care/familygeneral-dentistry/`} data-reveal="left">
           <h3>Family &amp;<br />General Dentistry.</h3>
@@ -142,10 +169,22 @@ const schema = {
         </div>
       </section>
 
-      <section class="testimonial-section container section-space" aria-label="A Patient's Experience" data-reveal>
-        <div class="quote-mark" aria-hidden="true">“</div>
-        <blockquote><p>I felt valued, cared for and<br class="desktop-break" /> completely listened to.</p><footer>Taylor <span>·</span> Google Review</footer></blockquote>
-        <a class="text-link" href={`${live}/reviews/`}>More Patient Stories <Icon /></a>
+      <section class="testimonial-section container section-space" aria-labelledby="reviews-heading">
+        <div class="reviews-intro" data-reveal>
+          <h2 id="reviews-heading">Kind Words.<br />Real Smiles.</h2>
+          <a class="review-rating" href={`${live}/reviews/`} aria-label="Read patient reviews: 4.9 out of 5 from 1,028 Google reviews, as of December 8, 2026">
+            <span class="rating-number">4.9<span>/ 5</span></span>
+            <span><span class="rating-stars" aria-hidden="true">★★★★★</span><span class="rating-label">1,028 Google Reviews</span><span class="rating-date">As Of December 8, 2026</span></span>
+          </a>
+        </div>
+        <div class="featured-review" data-reveal>
+          <figure class="patient-photo"><img src="/images/open-house-welcome.webp" alt="Team members greeting a guest at the outdoor welcome table during the Brockport Smiles open house" width="1200" height="800" loading="lazy" decoding="async" /><figcaption>Warm Welcomes At Our Open House</figcaption></figure>
+          <div class="featured-quote"><div class="quote-mark" aria-hidden="true">“</div><blockquote cite={`${live}/`}><p>I felt valued, cared for and completely listened to.</p><footer>Taylor <span>·</span> Google Review</footer></blockquote><a class="text-link" href={`${live}/reviews/`}>More Patient Stories <Icon /></a></div>
+        </div>
+        <div class="more-reviews" data-reveal>
+          <blockquote cite={`${live}/`}><p>“Dr. Thaney was incredibly approachable and very thorough in his exam and explanation of a comprehensive plan of care.”</p><footer>Jon <span>·</span> Google Review</footer></blockquote>
+          <blockquote cite={`${live}/`}><p>“They go above and beyond to make dental care a good experience. I'm a former phobic - now I'm a fan.”</p><footer>Diane <span>·</span> Google Review</footer></blockquote>
+        </div>
       </section>
 
       <section class="visit-section section-space" id="visit" aria-labelledby="visit-heading">
@@ -156,8 +195,13 @@ const schema = {
             <p>Same familiar faces. A fresh space to smile.<br />Visit us at our new State Street office.</p>
             <address><a href={directions}>133 State Street<br />Brockport, NY 14420</a></address>
             <a class="visit-phone" href="tel:+15856376884">(585) 637-6884</a>
+            <div class="office-hours"><h3>Office Hours</h3><dl>{hours.map(([day, time]) => <div><dt>{day}</dt><dd>{time}</dd></div>)}</dl></div>
             <div class="visit-actions"><a class="button" href={appointment}>Request An Appointment <Icon /></a><a class="text-link" href={directions}>Get Directions <Icon /></a></div>
           </div>
+        </div>
+        <div class="container community-story" data-reveal>
+          <figure><img src="/images/open-house-celebration.webp" alt="Dr. Thaney and a smiling guest beneath green balloons at the Brockport Smiles open house" width="1200" height="800" loading="lazy" decoding="async" /><figcaption>Celebrating Our State Street Open House</figcaption></figure>
+          <div><h3>Rooted In<br /> Our Community.</h3><p>A new space, familiar faces, and plenty to smile about. Thank you for being part of our Brockport story.</p><a class="text-link" href={`${live}/portfolio/community/`}>In The Community <Icon /></a></div>
         </div>
       </section>
     </main>
@@ -169,6 +213,7 @@ const schema = {
         <nav aria-label="Patient Links"><h2>For Patients</h2><a href={`${live}/about-us/new-patients/`}>Your First Visit</a><a href={`${live}/about-us/forms/`}>Patient Forms</a><a href={`${live}/about-us/payment/`}>Payment &amp; Insurance</a><a href={`${live}/savings-plan/`}>Savings Plan</a><a href="https://brckprtsmls.securepayments.cardpointe.com/pay">Pay Online</a></nav>
         <nav aria-label="More Practice Links"><h2>Stay Connected</h2><a href={`${live}/contact/contact-form/`}>Contact Us</a><a href={`${live}/blog/`}>Our Blog</a><a href={`${live}/products/`}>Recommended Products</a><a href="https://www.instagram.com/brockportsmiles/">Instagram</a><a href={`${live}/careers/`}>Join Our Team</a></nav>
       </div>
+      <div class="container footer-visit"><div><h2>Visit Our State Street Office</h2><address><a href={directions}>133 State Street, Brockport, NY 14420</a></address><a href="tel:+15856376884">(585) 637-6884</a></div><div class="office-hours"><h2>Office Hours</h2><dl>{hours.map(([day, time]) => <div><dt>{day}</dt><dd>{time}</dd></div>)}</dl></div></div>
       <div class="container footer-bottom"><p>© {new Date().getFullYear()} Brockport Smiles</p><div><a href={`${live}/privacy/`}>Privacy Policy</a><a href={`${live}/accessibility/`}>Accessibility</a><button id="privacy-settings" hidden>Cookie Preferences</button></div><a class="agency-credit" href="https://alphadogdentalmarketing.com">Dental Marketing by Alpha Dog Dental</a></div>
     </footer>
 
