@@ -13,6 +13,16 @@ npm run preview
 
 Static build output: `dist/`. Compatible with Cloudflare Pages. No hosting adapter, API credentials, tracking scripts or live form submission code are required for this homepage.
 
+## Cloudflare Review Hosting
+
+Repository: https://github.com/alphadogagency/Brockport-Smiles
+
+The hosting configuration targets Cloudflare Workers Static Assets. It serves the existing static Astro output and preserves trailing slashes. Unknown paths return 404; they do not fall back to the homepage.
+
+For a Git-connected Worker, use the repository root, branch `main`, Node 24, build command `npm run build`, and deploy command `npx wrangler deploy`. The Worker name is `brockport-smiles`. Connect only the generated workers.dev review address at this stage. Production domain setup is a separate launch step.
+
+Local deployment preparation: run `npm run build`, then `npx wrangler deploy --dry-run`. Once the intended Cloudflare account is verified and review deployment is authorized, `npx wrangler deploy` uploads only `dist/`. The local private source/review records are excluded from Git and the deployed assets.
+
 The preview deliberately includes `noindex, nofollow`, a blocking `robots.txt`, and an `X-Robots-Tag` header. Remove these only as part of an authorized production launch after all pages, metadata, canonicals, redirects and the final sitemap are reviewed. Do not publish this homepage alone over the existing site or redirect all legacy pages to `/`.
 
 The logo and photographs are supplied client assets. Newsreader and Manrope are self-hosted via Fontsource under their included OFL licenses.

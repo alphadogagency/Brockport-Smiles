@@ -6,9 +6,19 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
-    "preview": "astro preview --host 127.0.0.1"
+    "preview": "astro preview --host 127.0.0.1",
+    "deploy": "wrangler deploy",
+    "deploy:check": "wrangler deploy --dry-run"
   },
-  "engines": { "node": ">=22.23.4" },
-  "dependencies": { "astro": "7.4.14" },
-  "devDependencies": { "@fontsource-variable/newsreader": "^5.2.8", "@fontsource-variable/manrope": "^5.2.8" }
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource-variable/newsreader": "^5.2.8",
+    "wrangler": "4.171.1"
+  }
 }
