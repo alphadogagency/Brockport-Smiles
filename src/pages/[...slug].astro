@@ -8,7 +8,7 @@ import { towns } from '../data/towns';
 import { pages, enhance, arrange } from '../lib/content';
 import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 
-const wide = new Set(['/our-technology/', '/opportunities/', '/landing-general/', '/landing-apnea/', '/landing-cosmetic/', '/before-after/', '/portfolio/smile-gallery/', '/portfolio/community/', '/reviews/', '/careers/', '/dental-care/trial-smile/', '/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
+const wide = new Set(['/portfolio/community-events/', '/our-technology/', '/opportunities/', '/landing-general/', '/landing-apnea/', '/landing-cosmetic/', '/before-after/', '/portfolio/smile-gallery/', '/portfolio/community/', '/reviews/', '/careers/', '/dental-care/trial-smile/', '/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
 const noPhoto = new Set(['/privacy/', '/accessibility/', '/before-after/', '/portfolio/smile-gallery/', '/reviews/']);
 const visit = new Set(['/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
 const forms: Record<string, string> = { '/contact/contact-form/': 'Send Us A Message', '/contact/appointment-form/': 'Request Your Visit' };
@@ -35,6 +35,7 @@ const slugClass = 'page-' + page.path.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]
 // Short visit pages pair their words with a photograph or the request panel instead of leaving half the row empty.
 const sidePhoto: Record<string, [string, string, number, number]> = {
   '/about-us/our-office/': ['/images/state-street-front-desk.webp', 'Front desk and hallway with wood floors and pendant lights at Brockport Smiles', 1600, 1067],
+  '/portfolio/community-events/': ['/images/open-house-welcome.webp', 'Brockport Smiles team members greeting a guest at the outdoor welcome table during the open house', 1200, 800],
   '/directions/': ['/images/state-street-welcome.webp', 'Comfortable lounge seating and a stone fireplace at Brockport Smiles', 1440, 960],
   '/locations/': ['/images/state-street-treatment-room.webp', 'Treatment room with a green dental chair and garden-view windows', 1600, 1067],
 };
