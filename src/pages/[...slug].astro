@@ -34,6 +34,7 @@ if (visit.has(page.path)) {
 }
 html = arrange(html, page.path);
 const formHeading = forms[page.path];
+const formId = ({ '/contact/appointment-form/': '263435488004054', '/contact/contact-form/': '263435537402051' } as Record<string, string>)[page.path];
 const slugClass = 'page-' + page.path.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/g, '-');
 // Short visit pages pair their words with a photograph or the request panel instead of leaving half the row empty.
 const sidePhoto: Record<string, [string, string, number, number]> = {
@@ -77,11 +78,14 @@ const tour = page.path === '/portfolio/office-tour/' ? [
     {!feature && html.trim() && <div class:list={['prose', slugClass]} set:html={enhance(html)} />}
     {side && <figure class="intro-photo" data-reveal><img src={side[0]} alt={side[1]} width={side[2]} height={side[3]} loading="lazy" decoding="async" /></figure>}
     {formHeading && (
-      <div class="form-slot" id="request-form">
-        <h2>{formHeading}</h2>
-        <p>Our secure online form is being connected to this page. Until then, please call and our team will be glad to help.</p>
-        <a class="button" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
-      </div>
+      <section class="form-panel" id="request-form" aria-labelledby="request-form-heading">
+        <h2 id="request-form-heading">{formHeading}</h2>
+        <p>Prefer to talk to someone? Call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.</p>
+        <iframe id={`JotFormIFrame-${formId}`} title={formHeading} src={`https://form.jotform.com/${formId}`} loading="lazy" allow="geolocation; microphone; camera" scrolling="no"></iframe>
+        <script is:inline src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
+        <script is:inline define:vars={{ formId }}>window.jotformEmbedHandler && window.jotformEmbedHandler(`iframe[id='JotFormIFrame-${formId}']`, 'https://form.jotform.com/');</script>
+        <noscript><p><a href={`https://form.jotform.com/${formId}`}>Open the form in a new page</a>.</p></noscript>
+      </section>
     )}
   </div>
   )}
