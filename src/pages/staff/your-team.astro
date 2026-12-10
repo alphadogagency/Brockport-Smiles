@@ -4,11 +4,13 @@ import { pages } from '../../lib/content';
 import team from '../../data/team.json';
 const page = pages['/staff/your-team/'];
 ---
-<Page title={page.title} description={page.description} path={page.path} heading={page.h1.trim()} layout="wide">
+<Page title={page.title} description={page.description} path={page.path} heading={page.h1.trim()} layout="wide" photo={false}>
+  <figure class="team-banner"><img src="/images/brockport-smiles-team.webp" alt="The Brockport Smiles team together in a leafy garden" width="1600" height="776" fetchpriority="high" /></figure>
   <div class="prose team-intro" set:html={team.intro} />
   {team.groups.map(group => (
     <section class="team-group" aria-label={group.heading}>
       <h2>{group.heading}</h2>
+      <div class="team-grid">
       {group.members.map(member => (
         <article class="team-member" data-reveal>
           <div class="member-photo">
@@ -25,6 +27,7 @@ const page = pages['/staff/your-team/'];
           </div>
         </article>
       ))}
+      </div>
     </section>
   ))}
 </Page>

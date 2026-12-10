@@ -96,7 +96,13 @@ export function sectionFor(path: string): { crumb?: NavLink; image?: { src: stri
   const welcome = { src: '/images/state-street-front-desk-team.webp', alt: 'Team members at the front desk of the Brockport Smiles State Street office', w: 1100, h: 1467 };
   if (path === '/portfolio/office-tour/' || path === '/our-technology/') return { crumb: ['Our Practice', '/staff/'], image: hallway };
   if (path === '/directions/' || path === '/locations/') return { crumb: ['Visit Us', '/about-us/our-office/'], image: building };
-  if (/^\/(dental-care|improve|services)\//.test(path)) return { crumb: ['Dental Care', '/services/'], image: office };
+  const room = { src: '/images/state-street-treatment-room-2.webp', alt: 'Treatment room with a dental chair, monitor and wood cabinetry at Brockport Smiles', w: 1600, h: 1067 };
+  const desk = { src: '/images/state-street-front-desk.webp', alt: 'Front desk and hallway with wood floors and pendant lights at Brockport Smiles', w: 1600, h: 1067 };
+  if (/^\/(dental-care|improve|services)\//.test(path)) {
+    // Rotate the real office photographs so neighboring service pages do not all open on the same picture.
+    const set = [office, room, lounge, desk, hallway];
+    return { crumb: ['Dental Care', '/services/'], image: set[[...path].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % set.length] };
+  }
   if (path.startsWith('/staff/')) return { crumb: ['Our Practice', '/staff/'], image: team };
   if (path.startsWith('/portfolio/')) return { crumb: ['Our Practice', '/staff/'], image: community };
   if (path.startsWith('/about-us/our-office') || path.startsWith('/directions') || path.startsWith('/locations') || path.startsWith('/contact/')) return { crumb: ['Visit Us', '/about-us/our-office/'], image: lounge };

@@ -5,10 +5,10 @@ import Faq from '../components/Faq.astro';
 import CareGroup from '../components/CareGroup.astro';
 import { faqs } from '../data/faqs';
 import { towns } from '../data/towns';
-import { pages, enhance } from '../lib/content';
+import { pages, enhance, arrange } from '../lib/content';
 import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 
-const wide = new Set(['/before-after/', '/portfolio/smile-gallery/', '/portfolio/community/', '/reviews/', '/careers/', '/dental-care/trial-smile/', '/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
+const wide = new Set(['/our-technology/', '/opportunities/', '/landing-general/', '/landing-apnea/', '/landing-cosmetic/', '/before-after/', '/portfolio/smile-gallery/', '/portfolio/community/', '/reviews/', '/careers/', '/dental-care/trial-smile/', '/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
 const noPhoto = new Set(['/privacy/', '/accessibility/', '/before-after/', '/portfolio/smile-gallery/', '/reviews/']);
 const visit = new Set(['/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
 const forms: Record<string, string> = { '/contact/contact-form/': 'Send Us A Message', '/contact/appointment-form/': 'Request Your Visit' };
@@ -29,7 +29,17 @@ if (visit.has(page.path)) {
   if (page.path === '/portfolio/office-tour/') html = '';
   if (page.path === '/locations/') html = html.replace(/<ul>[\s\S]*?<\/ul>/, '').replace(/<table>[\s\S]*?<\/table>/, '');
 }
+html = arrange(html, page.path);
 const formHeading = forms[page.path];
+const slugClass = 'page-' + page.path.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/g, '-');
+// Short visit pages pair their words with a photograph or the request panel instead of leaving half the row empty.
+const sidePhoto: Record<string, [string, string, number, number]> = {
+  '/about-us/our-office/': ['/images/state-street-front-desk.webp', 'Front desk and hallway with wood floors and pendant lights at Brockport Smiles', 1600, 1067],
+  '/directions/': ['/images/state-street-welcome.webp', 'Comfortable lounge seating and a stone fireplace at Brockport Smiles', 1440, 960],
+  '/locations/': ['/images/state-street-treatment-room.webp', 'Treatment room with a green dental chair and garden-view windows', 1600, 1067],
+};
+const side = sidePhoto[page.path];
+const split = !!side || !!formHeading;
 const questions = faqs[page.path] ?? [];
 const schema = questions.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : [];
 const areas = page.path === '/about-us/our-office/' || page.path === '/directions/' || page.path === '/locations/';
@@ -45,14 +55,17 @@ const tour = page.path === '/portfolio/office-tour/' ? [
 ---
 <Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)} schema={schema}>
   {tour.length > 0 && <div class="tour-grid">{tour.map(([src, alt, w, h]) => <figure data-reveal><img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" /></figure>)}</div>}
-  {html.trim() && <div class="prose" set:html={enhance(html)} />}
-  {formHeading && (
-    <div class="form-slot" style="margin-top:36px" id="request-form">
-      <h2>{formHeading}</h2>
-      <p>Our secure online form is being connected to this page. Until then, please call and our team will be glad to help.</p>
-      <a class="button" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
-    </div>
-  )}
+  <div class:list={[{ 'intro-split': split }]}>
+    {html.trim() && <div class:list={['prose', slugClass]} set:html={enhance(html)} />}
+    {side && <figure class="intro-photo" data-reveal><img src={side[0]} alt={side[1]} width={side[2]} height={side[3]} loading="lazy" decoding="async" /></figure>}
+    {formHeading && (
+      <div class="form-slot" id="request-form">
+        <h2>{formHeading}</h2>
+        <p>Our secure online form is being connected to this page. Until then, please call and our team will be glad to help.</p>
+        <a class="button" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
+      </div>
+    )}
+  </div>
   {care && <CareGroup path={page.path} />}
   {questions.length > 0 && <Faq items={questions} />}
   {visit.has(page.path) && <VisitDetails />}
