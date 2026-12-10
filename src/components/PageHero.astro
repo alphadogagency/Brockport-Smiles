@@ -1,14 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import { APPOINTMENT, PHONE_DISPLAY, PHONE_HREF, sectionFor, type NavLink } from '../data/site';
-interface Props { heading: string; path: string; lead?: string; actions?: boolean; photo?: boolean; crumbs?: NavLink[]; meta?: string }
-const { heading, path, lead, actions = false, photo = true, crumbs, meta } = Astro.props;
+interface Props { heading: string; path: string; lead?: string; actions?: boolean; photo?: boolean; crumbs?: NavLink[]; meta?: string; feature?: boolean }
+const { heading, path, lead, actions = false, photo = true, crumbs, meta, feature = false } = Astro.props;
 const section = sectionFor(path);
 const trail: NavLink[] = crumbs ?? (section.crumb && section.crumb[1] !== path ? [section.crumb] : []);
 const image = photo ? section.image : undefined;
 const widePhoto = !!image && image.w / image.h > 1.9;
 ---
-<section class:list={['page-hero', { 'long-title': heading.length > 34 }]} aria-labelledby="page-heading">
+<section class:list={['page-hero', { 'long-title': heading.length > 34, 'is-feature': feature }]} aria-labelledby="page-heading">
   <div class:list={['container', 'page-hero-inner', { 'no-photo': !image, 'has-wide-photo': widePhoto }]}>
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb">

@@ -21,7 +21,10 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 const care = /^\/(dental-care|improve|services)\//.test(page.path);
-const layout = wide.has(page.path) ? 'wide' : 'aside';
+// Short pages carry their words in the opening band beside the photograph; longer pages get a compact band.
+const feature = new Set(['/about-us/forms/', '/directions/', '/contact/appointment-form/', '/contact/contact-form/', '/ice-cream/', '/landing-ty/']).has(page.path);
+const hasBody = visit.has(page.path) || !!forms[page.path];
+const layout = feature ? (hasBody ? 'wide' : 'bare') : wide.has(page.path) ? 'wide' : 'aside';
 let html = page.html;
 if (visit.has(page.path)) {
   // Address, hours and map come from the single shared source so they can never disagree with the footer or schema.
@@ -39,8 +42,8 @@ const sidePhoto: Record<string, [string, string, number, number]> = {
   '/directions/': ['/images/state-street-welcome.webp', 'Comfortable lounge seating and a stone fireplace at Brockport Smiles', 1440, 960],
   '/locations/': ['/images/state-street-treatment-room.webp', 'Treatment room with a green dental chair and garden-view windows', 1600, 1067],
 };
-const side = sidePhoto[page.path];
-const split = !!side || !!formHeading;
+const side = feature ? undefined : sidePhoto[page.path];
+const split = !feature && (!!side || !!formHeading);
 const questions = faqs[page.path] ?? [];
 const schema = questions.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : [];
 const areas = page.path === '/about-us/our-office/' || page.path === '/directions/' || page.path === '/locations/';
@@ -54,7 +57,8 @@ const tour = page.path === '/portfolio/office-tour/' ? [
   ['/images/state-street-office.webp', 'Clinical hallway with numbered treatment rooms at Brockport Smiles', 900, 1350],
 ] as [string, string, number, number][] : [];
 ---
-<Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)} schema={schema}>
+<Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)} schema={schema} feature={feature}>
+  {feature && html.trim() && <div slot="hero" class:list={['prose', 'hero-prose', slugClass]} set:html={enhance(html)} />}
   {tour.length > 0 && <div class="tour-grid">{tour.map(([src, alt, w, h]) => <figure data-reveal><img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" /></figure>)}</div>}
   {page.path === '/portfolio/community/' && (
     <section class="event-strip" aria-labelledby="open-house-heading" data-reveal>
@@ -68,8 +72,9 @@ const tour = page.path === '/portfolio/office-tour/' ? [
       </div>
     </section>
   )}
+  {(!feature || formHeading) && (
   <div class:list={[{ 'intro-split': split }]}>
-    {html.trim() && <div class:list={['prose', slugClass]} set:html={enhance(html)} />}
+    {!feature && html.trim() && <div class:list={['prose', slugClass]} set:html={enhance(html)} />}
     {side && <figure class="intro-photo" data-reveal><img src={side[0]} alt={side[1]} width={side[2]} height={side[3]} loading="lazy" decoding="async" /></figure>}
     {formHeading && (
       <div class="form-slot" id="request-form">
@@ -79,6 +84,7 @@ const tour = page.path === '/portfolio/office-tour/' ? [
       </div>
     )}
   </div>
+  )}
   {care && <CareGroup path={page.path} />}
   {questions.length > 0 && <Faq items={questions} />}
   {visit.has(page.path) && <VisitDetails />}

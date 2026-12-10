@@ -542,3 +542,28 @@
     .event-grid img:nth-child(1) { grid-row: auto; aspect-ratio: 1.5; }
   }
 }
+
+/* ---- Opening band: compact by default, content-filled on short pages ---- */
+@layer components {
+  .page-hero:not(.is-feature) { padding-block: clamp(26px, 3vw, 40px); }
+  .page-hero:not(.is-feature) .page-hero-inner, .page-hero:not(.is-feature) .page-hero-inner.has-wide-photo { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 72px); }
+  .page-hero:not(.is-feature) .page-hero-inner.no-photo { grid-template-columns: minmax(0, 1fr); }
+  .page-hero:not(.is-feature) .breadcrumbs { margin-bottom: 14px; }
+  .page-hero:not(.is-feature) h1 { font-size: clamp(40px, 4.4vw, 62px); }
+  .page-hero.long-title:not(.is-feature) h1 { font-size: clamp(32px, 3.3vw, 46px); }
+  .page-hero:not(.is-feature) .page-lead { margin-top: 16px; font-size: 16px; max-width: 640px; }
+  .page-hero:not(.is-feature) .page-hero-actions { margin-top: 22px; }
+  .page-hero:not(.is-feature) .page-hero-photo, .page-hero:not(.is-feature) .page-hero-photo.is-wide { width: clamp(230px, 25vw, 350px); margin: 10px 10px 10px 0; }
+  .page-hero:not(.is-feature) .page-hero-photo::before, .page-hero:not(.is-feature) .page-hero-photo.is-wide::before { inset: -10px -10px 10px 10px; border-radius: 999px; }
+  .page-hero:not(.is-feature) .page-hero-photo img, .page-hero:not(.is-feature) .page-hero-photo.is-wide img { aspect-ratio: 2.3; border-radius: 999px; }
+  .page-hero.is-feature .page-hero-inner { align-items: center; }
+  .hero-prose { margin-top: 26px; max-width: 640px; font-size: 17px; }
+  .hero-prose > :first-child { margin-top: 0; }
+  .hero-prose h4 { font-family: var(--display); font-size: 26px; font-weight: 400; letter-spacing: -.01em; }
+  .page-main > .form-slot { margin-top: 0; }
+  .page-hero.is-feature + .closing-band { padding-top: var(--space); }
+}
+@layer components {
+  .page-hero.is-feature + .page-body { padding-top: clamp(36px, 4vw, 56px); }
+  .page-hero.is-feature + .page-body .page-main > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+}
