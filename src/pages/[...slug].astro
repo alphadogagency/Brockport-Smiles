@@ -1,6 +1,10 @@
 ---
 import Page from '../layouts/Page.astro';
 import VisitDetails from '../components/VisitDetails.astro';
+import Faq from '../components/Faq.astro';
+import CareGroup from '../components/CareGroup.astro';
+import { faqs } from '../data/faqs';
+import { towns } from '../data/towns';
 import { pages, enhance } from '../lib/content';
 import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 
@@ -10,7 +14,7 @@ const visit = new Set(['/portfolio/office-tour/', '/locations/', '/directions/',
 const forms: Record<string, string> = { '/contact/contact-form/': 'Send Us A Message', '/contact/appointment-form/': 'Request Your Visit' };
 export function getStaticPaths() {
   // Pages with their own template files are listed here so this route leaves them alone.
-  const dedicated = new Set(['/staff/', '/staff/your-team/', '/staff/maxwell-thaney-dds/', '/staff/lindsey-barber-dds/', '/products/', '/services/', '/blog/', '/about-us/testimonials/']);
+  const dedicated = new Set(['/staff/', '/staff/your-team/', '/staff/maxwell-thaney-dds/', '/staff/lindsey-barber-dds/', '/products/', '/services/', '/blog/', '/about-us/testimonials/', '/about-us/holley/']);
   return Object.values(pages)
     .filter(page => !dedicated.has(page.path) && !/^\/blog\/\d{4}\/$/.test(page.path))
     .map(page => ({ params: { slug: page.path.replace(/^\/|\/$/g, '') }, props: { page } }));
@@ -26,6 +30,9 @@ if (visit.has(page.path)) {
   if (page.path === '/locations/') html = html.replace(/<ul>[\s\S]*?<\/ul>/, '').replace(/<table>[\s\S]*?<\/table>/, '');
 }
 const formHeading = forms[page.path];
+const questions = faqs[page.path] ?? [];
+const schema = questions.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : [];
+const areas = page.path === '/about-us/our-office/' || page.path === '/directions/' || page.path === '/locations/';
 // The current office tour shows the former Main Street office. The practice moved in August 2026, so the tour uses the supplied State Street photographs.
 const tour = page.path === '/portfolio/office-tour/' ? [
   ['/images/state-street-building.webp', 'The Brockport Smiles building and covered entrance at 133 State Street', 1600, 921],
@@ -36,7 +43,7 @@ const tour = page.path === '/portfolio/office-tour/' ? [
   ['/images/state-street-office.webp', 'Clinical hallway with numbered treatment rooms at Brockport Smiles', 900, 1350],
 ] as [string, string, number, number][] : [];
 ---
-<Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)}>
+<Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)} schema={schema}>
   {tour.length > 0 && <div class="tour-grid">{tour.map(([src, alt, w, h]) => <figure data-reveal><img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" /></figure>)}</div>}
   {html.trim() && <div class="prose" set:html={enhance(html)} />}
   {formHeading && (
@@ -46,5 +53,8 @@ const tour = page.path === '/portfolio/office-tour/' ? [
       <a class="button" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
     </div>
   )}
+  {care && <CareGroup path={page.path} />}
+  {questions.length > 0 && <Faq items={questions} />}
   {visit.has(page.path) && <VisitDetails />}
+  {areas && <nav class="town-links" aria-label="Communities We Serve"><h2>Communities We Serve</h2><p>{towns.map(item => <a href={`/about-us/${item.slug}/`}>{item.name}</a>)}<a href="/dentist-in-brockport/">Brockport</a></p></nav>}
 </Page>

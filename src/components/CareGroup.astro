@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+interface Props { path: string }
+const { path } = Astro.props;
+type Card = [label: string, href: string, text: string];
+const groups: { heading: string; lead: string; cards: Card[] }[] = [
+  { heading: 'Implant And Full-Arch Care', lead: 'One team for a single missing tooth or a complete new smile.', cards: [
+    ['Dental Implants', '/dental-care/dental-implants/', 'A titanium post, abutment and crown that replace a missing tooth.'],
+    ['All-on-4®', '/services/all-on-4/', 'A full set of fixed upper or lower teeth on four implants.'],
+    ['All-on-6®', '/services/all-on-6/', 'A full set of fixed upper or lower teeth on six implants.'],
+    ['Implant Supported Dentures', '/dental-care/dentures/', 'Implants that secure a denture so it does not slip.'],
+  ] },
+  { heading: 'Cosmetic Smile Care', lead: 'Options that work on their own or together in a complete makeover.', cards: [
+    ['Veneers', '/improve/veneers/', 'Thin porcelain shells that change color, shape, size or length.'],
+    ['Smile Makeovers', '/improve/smile-makeovers/', 'Cosmetic and restorative treatments planned together.'],
+    ['Invisalign®', '/improve/invisalign/', 'Clear, removable aligners that straighten teeth.'],
+    ['Trial Smile', '/dental-care/trial-smile/', 'Preview your new smile before treatment begins.'],
+    ['Teeth Whitening', '/improve/teeth-whitening/', 'Take-home kits or in-office whitening in about an hour.'],
+    ['Cosmetic Dentistry', '/dental-care/cosmetic-dentistry/', 'An overview of our cosmetic care.'],
+  ] },
+];
+const group = groups.find(item => item.cards.some(([, href]) => href === path));
+const cards = group?.cards.filter(([, href]) => href !== path) ?? [];
+---
+{group && (
+  <section class="care-group" aria-labelledby="care-group-heading" data-reveal>
+    <h2 id="care-group-heading">{group.heading}</h2>
+    <p>{group.lead}</p>
+    <ul>{cards.map(([label, href, text]) => <li><a href={href}><strong>{label}</strong><span>{text}</span><Icon /></a></li>)}</ul>
+  </section>
+)}

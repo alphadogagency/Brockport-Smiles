@@ -1,0 +1,65 @@
+---
+import Page from '../../layouts/Page.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { towns } from '../../data/towns';
+import { pages, enhance } from '../../lib/content';
+import { SITE, PHONE_DISPLAY, PHONE_HREF, APPOINTMENT, DIRECTIONS, hours, services, practiceSchema } from '../../data/site';
+import type { Faq as FaqItem } from '../../data/faqs';
+
+export function getStaticPaths() {
+  return towns.map(town => ({ params: { town: town.slug }, props: { town } }));
+}
+const { town } = Astro.props;
+const path = `/about-us/${town.slug}/`;
+const title = `Dentist Near ${town.name}, NY | Brockport Smiles`;
+const description = `Brockport Smiles welcomes patients from ${town.name}, NY. Family, cosmetic, implant and sedation dentistry at 133 State Street in Brockport. Call (585) 637-6884.`;
+// Holley keeps the practice's own account of the office merger from the current site.
+const story = town.slug === 'holley' ? pages['/about-us/holley/']?.html ?? '' : '';
+const hoursLine = 'Monday 8:00 AM to 5:00 PM. Tuesday through Thursday 7:30 AM to 4:30 PM. Closed Friday through Sunday.';
+const items: FaqItem[] = [
+  [`Is There A Dentist Near ${town.name}, NY?`, `Yes. Brockport Smiles is at 133 State Street in Brockport, ${town.from} of ${town.name}. Dr. Maxwell Thaney and Dr. Lindsey Barber care for patients of all ages.`],
+  [`Are You Accepting New Patients From ${town.name}?`, `Yes. New patients are welcome. Call ${PHONE_DISPLAY} or request an appointment online.`],
+  ['What Are Your Office Hours?', hoursLine],
+  ['Do You Accept My Dental Insurance?', 'We accept most dental insurance and submit claims on your behalf. Our office does not participate with Medicaid. If you do not have insurance, ask about our in-house savings plan and our financing options.'],
+  ['What If I Have A Dental Emergency?', `Call ${PHONE_DISPLAY}. We plan each day’s schedule so we can work in unplanned emergency care.`],
+  ...(town.slug === 'holley' ? [['Is The Holley Dental Office Still Open?', 'Our Holley office has merged with our Brockport location. Holley patients are now seen by the same team at 133 State Street in Brockport.'] as FaqItem] : []),
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Dentist', '@id': practiceSchema['@id'], areaServed: [{ '@type': 'City', name: `${town.name}, NY` }, { '@type': 'City', name: 'Brockport, NY' }] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+];
+const featured = services.filter(([, href]) => ['/dental-care/familygeneral-dentistry/', '/dental-care/dental-implants/', '/dental-care/one-visit-dentistry/', '/dental-care/cosmetic-dentistry/', '/improve/invisalign/', '/dental-care/sedation-dentistry/', '/dental-care/sleep-apnea/', '/dental-care/dental-emergencies/'].includes(href));
+---
+<Page title={title} description={description} path={path} heading={`Dentist Near ${town.name}, NY`} lead={town.intro} schema={schema} crumbs={[['Visit Us', '/about-us/our-office/']]}>
+  <div class="prose town">
+    <p class="town-answer">Brockport Smiles is a family dental practice at 133 State Street in Brockport, NY, {town.from} of {town.name} in {town.county === 'Monroe County' ? 'Monroe County' : 'neighboring Monroe County'}. Dr. Maxwell Thaney and Dr. Lindsey Barber provide family, cosmetic, implant and sedation dentistry, and the practice has cared for local families since 1943. New patients from {town.name} are welcome.</p>
+    <p class="town-actions"><a class="button" href={APPOINTMENT}>Request An Appointment <Icon /></a><a class="text-link" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a></p>
+
+    <h2>Quick Facts For {town.name} Patients</h2>
+    <div class="table-scroll"><table class="facts">
+      <tbody>
+        <tr><th scope="row">Office</th><td><a href={DIRECTIONS}>133 State Street, Brockport, NY 14420</a></td></tr>
+        <tr><th scope="row">Phone</th><td><a href={PHONE_HREF}>{PHONE_DISPLAY}</a></td></tr>
+        <tr><th scope="row">Hours</th><td>{hours.map(([day, time]) => <span class="facts-line">{day}: {time}</span>)}</td></tr>
+        <tr><th scope="row">Dentists</th><td><a href="/staff/maxwell-thaney-dds/">Dr. Maxwell Thaney</a> and <a href="/staff/lindsey-barber-dds/">Dr. Lindsey Barber</a></td></tr>
+        <tr><th scope="row">Patients</th><td>Children and adults. New patients welcome.</td></tr>
+        <tr><th scope="row">Insurance</th><td>Most dental insurance accepted. Our office does not participate with Medicaid. <a href="/about-us/payment/">Payment options</a> and an <a href="/savings-plan/">in-house savings plan</a> are available.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Dental Care For {town.name} Families</h2>
+    <p>Everything is provided in one office, so your family does not need to travel between practices.</p>
+    <ul class="town-services">{featured.map(([label, href]) => <li><a href={href}>{label}</a></li>)}<li><a href="/services/">See All Dental Services</a></li></ul>
+
+    <h2>What To Expect At Your First Visit</h2>
+    <p>Your first visit is a chance to get acquainted. We review your health history and take dental x-rays, a hygienist cleans your teeth, and one of our dentists examines your teeth and answers your questions. <a href="/about-us/new-patients/">Read more about your first visit</a> or <a href="/about-us/forms/">complete your patient forms</a> ahead of time.</p>
+    {town.note === 'kendall' && <p>We are proud to support the Kendall community. <a href="/blog/our-office/2019/838/committed-to-kendall-community/">Read about our work with Kendall families</a>.</p>}
+  </div>
+  {story && <div class="prose town-story" set:html={enhance(story)} />}
+  <Faq items={items} heading={`Questions From ${town.name} Patients`} />
+  <nav class="town-links" aria-label="Other Communities We Serve">
+    <h2>Other Communities We Serve</h2>
+    <p>{towns.filter(item => item.slug !== town.slug).map(item => <a href={`/about-us/${item.slug}/`}>{item.name}</a>)}<a href="/dentist-in-brockport/">Brockport</a></p>
+  </nav>
+</Page>
