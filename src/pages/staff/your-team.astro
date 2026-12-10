@@ -3,6 +3,9 @@ import Page from '../../layouts/Page.astro';
 import { pages } from '../../lib/content';
 import team from '../../data/team.json';
 const page = pages['/staff/your-team/'];
+// Preferred 2025 portraits supplied by the practice; members without one keep their current photo.
+const preferred = new Set(['Kellie', 'Savanah', 'Samantha', 'Kristina', 'Katie', 'Sara', 'Felicia', 'Mary', 'Theresa', 'Toni', 'Anthony']);
+const portraitFor = (member: { name: string; portrait?: string | null }) => preferred.has(member.name) ? `/images/team/${member.name.toLowerCase()}.webp` : member.portrait;
 ---
 <Page title={page.title} description={page.description} path={page.path} heading={page.h1.trim()} layout="wide" photo={false}>
   <figure class="team-banner"><img src="/images/brockport-smiles-team.webp" alt="The Brockport Smiles team together in a leafy garden" width="1600" height="776" fetchpriority="high" /></figure>
@@ -15,7 +18,7 @@ const page = pages['/staff/your-team/'];
         <article class="team-member" data-reveal>
           <div class="member-photo">
             <div class="frames">
-              {member.portrait && <img src={member.portrait} alt={`${member.name}, ${member.role} at Brockport Smiles`} width="307" height="461" loading="lazy" decoding="async" />}
+              {member.portrait && <img src={portraitFor(member)} alt={`${member.name}, ${member.role} at Brockport Smiles`} width="307" height="461" loading="lazy" decoding="async" />}
               {member.candid && <img class="candid-photo" src={member.candid} alt={`${member.name} away from the office`} width="307" height="461" loading="lazy" decoding="async" />}
             </div>
             {member.portrait && member.candid && <button type="button" class="photo-swap" aria-pressed="false"><span class="when-portrait">See {member.name}’s Fun Side</span><span class="when-candid">Back To The Portrait</span></button>}

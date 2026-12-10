@@ -56,6 +56,18 @@ const tour = page.path === '/portfolio/office-tour/' ? [
 ---
 <Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)} schema={schema}>
   {tour.length > 0 && <div class="tour-grid">{tour.map(([src, alt, w, h]) => <figure data-reveal><img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" /></figure>)}</div>}
+  {page.path === '/portfolio/community/' && (
+    <section class="event-strip" aria-labelledby="open-house-heading" data-reveal>
+      <h2 id="open-house-heading">Our State Street Open House</h2>
+      <p>September 17, 2026</p>
+      <div class="event-grid">
+        <img src="/images/open-house-evening.webp" alt="Guests gathered on the patio under string lights beside a green balloon arch at the Brockport Smiles open house" width="1600" height="1067" loading="lazy" decoding="async" />
+        <img src="/images/open-house-band.webp" alt="A band playing on the covered porch during the open house" width="1200" height="600" loading="lazy" decoding="async" />
+        <img src="/images/open-house-shirts.webp" alt="Guests looking over event T-shirts at a table inside the new office" width="800" height="800" loading="lazy" decoding="async" />
+        <img src="/images/open-house-guests.webp" alt="Guests talking around an outdoor table in front of the office" width="800" height="800" loading="lazy" decoding="async" />
+      </div>
+    </section>
+  )}
   <div class:list={[{ 'intro-split': split }]}>
     {html.trim() && <div class:list={['prose', slugClass]} set:html={enhance(html)} />}
     {side && <figure class="intro-photo" data-reveal><img src={side[0]} alt={side[1]} width={side[2]} height={side[3]} loading="lazy" decoding="async" /></figure>}
