@@ -567,3 +567,12 @@
   .page-hero.is-feature + .page-body { padding-top: clamp(36px, 4vw, 56px); }
   .page-hero.is-feature + .page-body .page-main > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 }
+@layer components {
+  .page-hero:not(.is-feature) .page-hero-photo, .page-hero:not(.is-feature) .page-hero-photo.is-wide { width: clamp(320px, 34vw, 480px); margin: 14px 14px 14px 0; }
+  .page-hero:not(.is-feature) .page-hero-photo::before, .page-hero:not(.is-feature) .page-hero-photo.is-wide::before { inset: -14px -14px 14px 14px; border-radius: 120px 36px 36px 36px; }
+  .page-hero:not(.is-feature) .page-hero-photo img, .page-hero:not(.is-feature) .page-hero-photo.is-wide img { aspect-ratio: 1.62; border-radius: 120px 36px 36px 36px; }
+  .page-hero:not(.is-feature) { padding-block: clamp(30px, 3.4vw, 48px); }
+}
+@layer responsive {
+  @media (max-width: 1000px) { .page-hero:not(.is-feature) .page-hero-photo, .page-hero:not(.is-feature) .page-hero-photo.is-wide { width: clamp(240px, 32vw, 320px); } }
+}
