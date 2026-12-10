@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
+---
+<Base title="Page Not Found | Brockport Smiles" description="" path="/404/" noindex>
+  <section class="container error-page">
+    <h1>We Couldn’t Find<br /><em>That Page.</em></h1>
+    <p>The page may have moved. Head back home, browse our dental care, or call us and we will point you the right way.</p>
+    <div class="visit-actions"><a class="button" href="/">Back To Home <Icon /></a><a class="text-link" href="/services/">Dental Care <Icon /></a><a class="text-link" href={PHONE_HREF}>Call {PHONE_DISPLAY} <Icon /></a></div>
+  </section>
+</Base>

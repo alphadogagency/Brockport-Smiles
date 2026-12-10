@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { APPOINTMENT, PHONE_DISPLAY, PHONE_HREF, hours, services, nav, type NavLink } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const isCare = /^\/(dental-care|improve|services)\//.test(path);
+const group = nav.find(item => item.links.some(([, href]) => href === path));
+const related: NavLink[] = (isCare ? services : group?.links ?? nav[2].links).filter(([, href]) => href !== path && href.startsWith('/')).slice(0, isCare ? 18 : 8);
+const relatedHeading = isCare ? 'More Dental Care' : group ? `More In ${group.label}` : 'Helpful Links';
+---
+<aside class="page-aside" aria-label="Appointments And Related Pages">
+  <div class="aside-card">
+    <h2>Plan Your Visit.</h2>
+    <p>Comfortable, personal dental care at 133 State Street in Brockport.</p>
+    <a class="button" href={APPOINTMENT}>Request An Appointment <Icon /></a>
+    <a class="aside-phone" href={PHONE_HREF}>Or Call {PHONE_DISPLAY}</a>
+    <div class="office-hours"><h3>Office Hours</h3><dl>{hours.map(([day, time]) => <div><dt>{day}</dt><dd>{time}</dd></div>)}</dl></div>
+  </div>
+  <nav class="aside-links" aria-label={relatedHeading}>
+    <h2>{relatedHeading}</h2>
+    <ul>{related.map(([label, href]) => <li><a href={href}>{label}<Icon /></a></li>)}</ul>
+  </nav>
+</aside>

@@ -1,0 +1,27 @@
+---
+import Page from '../../layouts/Page.astro';
+import { pages } from '../../lib/content';
+import doctors from '../../data/doctors.json';
+import { SITE } from '../../data/site';
+const portraits: Record<string, { src: string; alt: string; name: string }> = {
+  '/staff/maxwell-thaney-dds/': { src: '/images/dr-maxwell-thaney.webp', alt: 'Dr. Maxwell Thaney, dentist at Brockport Smiles', name: 'Dr. Maxwell Thaney' },
+  '/staff/lindsey-barber-dds/': { src: '/images/dr-lindsey-barber.webp', alt: 'Dr. Lindsey Barber, dentist at Brockport Smiles', name: 'Dr. Lindsey Barber' },
+};
+export function getStaticPaths() {
+  return ['maxwell-thaney-dds', 'lindsey-barber-dds'].map(doctor => ({ params: { doctor } }));
+}
+const path = `/staff/${Astro.params.doctor}/`;
+const page = pages[path];
+const doctor = (doctors as Record<string, { candid: string | null; bio: string }>)[path];
+const portrait = portraits[path];
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: portrait.name, jobTitle: 'Dentist', url: `${SITE}${path}`, image: `${SITE}${portrait.src}`, worksFor: { '@id': `${SITE}/#practice` } };
+---
+<Page title={page.title} description={page.description} path={path} heading={page.h1} layout="bare" photo={false} image={portrait.src} schema={[person]}>
+  <div class="container bio-layout">
+    <div class="bio-photos">
+      <div class="doctor-photo"><img src={portrait.src} alt={portrait.alt} width="720" height="1080" fetchpriority="high" /></div>
+      {doctor.candid && <figure class="candid"><img src={doctor.candid} alt={`${portrait.name} away from the office`} width="300" height="450" loading="lazy" decoding="async" /><figcaption>Away From The Office</figcaption></figure>}
+    </div>
+    <div class="prose" set:html={doctor.bio} />
+  </div>
+</Page>

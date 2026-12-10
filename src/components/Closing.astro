@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { APPOINTMENT, PHONE_DISPLAY, PHONE_HREF, DIRECTIONS } from '../data/site';
+---
+<section class="closing-band container" aria-labelledby="closing-heading">
+  <div class="closing-panel" data-reveal="up">
+    <div>
+      <h2 id="closing-heading">Ready When<br /><em>You Are.</em></h2>
+      <p>New patients are always welcome. Request a visit online or call our State Street office and we will take it from there.</p>
+    </div>
+    <div class="closing-actions">
+      <a class="button" href={APPOINTMENT}>Request An Appointment <Icon /></a>
+      <a href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
+      <a href={DIRECTIONS}>133 State Street, Brockport, NY 14420</a>
+    </div>
+  </div>
+</section>

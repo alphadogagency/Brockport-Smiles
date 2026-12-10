@@ -1,0 +1,13 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import { pages } from '../../lib/content';
+import { services } from '../../data/site';
+const page = pages['/services/'];
+---
+<Page title={page.title} description={page.description} path="/services/" heading={page.h1} layout="wide" actions crumbs={[]}>
+  <div class="prose" set:html={page.html} />
+  <nav class="service-index" aria-label="Dental Services" style="margin-top:40px">
+    {services.map(([label, href]) => <a href={href}>{label}<Icon /></a>)}
+  </nav>
+</Page>

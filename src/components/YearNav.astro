@@ -1,0 +1,10 @@
+---
+import { posts } from '../lib/content';
+interface Props { current?: string }
+const { current } = Astro.props;
+const years = [...new Set(posts.map(post => post.year))].sort().reverse();
+---
+<nav class="year-nav" aria-label="Blog Archive By Year">
+  <h2>Browse By Year</h2>
+  {years.map(year => <a href={`/blog/${year}/`} aria-current={year === current ? 'page' : undefined}>{year}</a>)}
+</nav>

@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+import VisitDetails from '../components/VisitDetails.astro';
+import { pages, enhance } from '../lib/content';
+import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
+
+const wide = new Set(['/before-after/', '/portfolio/smile-gallery/', '/portfolio/community/', '/reviews/', '/careers/', '/dental-care/trial-smile/', '/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
+const noPhoto = new Set(['/privacy/', '/accessibility/', '/before-after/', '/portfolio/smile-gallery/', '/reviews/']);
+const visit = new Set(['/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
+const forms: Record<string, string> = { '/contact/contact-form/': 'Send Us A Message', '/contact/appointment-form/': 'Request Your Visit' };
+export function getStaticPaths() {
+  // Pages with their own template files are listed here so this route leaves them alone.
+  const dedicated = new Set(['/staff/', '/staff/your-team/', '/staff/maxwell-thaney-dds/', '/staff/lindsey-barber-dds/', '/products/', '/services/', '/blog/', '/about-us/testimonials/']);
+  return Object.values(pages)
+    .filter(page => !dedicated.has(page.path) && !/^\/blog\/\d{4}\/$/.test(page.path))
+    .map(page => ({ params: { slug: page.path.replace(/^\/|\/$/g, '') }, props: { page } }));
+}
+const { page } = Astro.props;
+const care = /^\/(dental-care|improve|services)\//.test(page.path);
+const layout = wide.has(page.path) ? 'wide' : 'aside';
+let html = page.html;
+if (visit.has(page.path)) {
+  // Address, hours and map come from the single shared source so they can never disagree with the footer or schema.
+  html = html.replace(/<div class="embed embed-map"[\s\S]*?<\/div>/g, '');
+  if (page.path === '/portfolio/office-tour/') html = '';
+  if (page.path === '/locations/') html = html.replace(/<ul>[\s\S]*?<\/ul>/, '').replace(/<table>[\s\S]*?<\/table>/, '');
+}
+const formHeading = forms[page.path];
+// The current office tour shows the former Main Street office. The practice moved in August 2026, so the tour uses the supplied State Street photographs.
+const tour = page.path === '/portfolio/office-tour/' ? [
+  ['/images/state-street-building.webp', 'The Brockport Smiles building and covered entrance at 133 State Street', 1600, 921],
+  ['/images/state-street-welcome.webp', 'Comfortable lounge seating and a stone fireplace at Brockport Smiles', 1440, 960],
+  ['/images/state-street-front-desk.webp', 'Front desk and hallway with wood floors and pendant lights at Brockport Smiles', 1600, 1067],
+  ['/images/state-street-treatment-room.webp', 'Treatment room with a green dental chair and garden-view windows', 1600, 1067],
+  ['/images/state-street-treatment-room-2.webp', 'Treatment room with a dental chair, monitor and wood cabinetry', 1600, 1067],
+  ['/images/state-street-office.webp', 'Clinical hallway with numbered treatment rooms at Brockport Smiles', 900, 1350],
+] as [string, string, number, number][] : [];
+---
+<Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)}>
+  {tour.length > 0 && <div class="tour-grid">{tour.map(([src, alt, w, h]) => <figure data-reveal><img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" /></figure>)}</div>}
+  {html.trim() && <div class="prose" set:html={enhance(html)} />}
+  {formHeading && (
+    <div class="form-slot" style="margin-top:36px" id="request-form">
+      <h2>{formHeading}</h2>
+      <p>Our secure online form is being connected to this page. Until then, please call and our team will be glad to help.</p>
+      <a class="button" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
+    </div>
+  )}
+  {visit.has(page.path) && <VisitDetails />}
+</Page>

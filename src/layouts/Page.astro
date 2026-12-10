@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Closing from '../components/Closing.astro';
+import Aside from '../components/Aside.astro';
+import { SITE, sectionFor, type NavLink } from '../data/site';
+interface Props { title: string; description?: string; path: string; heading: string; lead?: string; layout?: 'aside' | 'wide' | 'article' | 'bare'; actions?: boolean; photo?: boolean; crumbs?: NavLink[]; meta?: string; image?: string; ogType?: string; schema?: object[]; closing?: boolean }
+const { title, description, path, heading, lead, layout = 'aside', actions = false, photo = true, crumbs, meta, image, ogType, schema = [], closing = true } = Astro.props;
+const section = sectionFor(path);
+const trail: NavLink[] = crumbs ?? (section.crumb && section.crumb[1] !== path ? [section.crumb] : []);
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...trail, [heading, path]].map(([name, href], index) => ({ '@type': 'ListItem', position: index + 1, name, item: `${SITE}${href}` })) };
+---
+<Base title={title} description={description} path={path} image={image} ogType={ogType} schema={[breadcrumb, ...schema]}>
+  <PageHero heading={heading} path={path} lead={lead} actions={actions} photo={photo} crumbs={trail} meta={meta}><slot name="hero" /></PageHero>
+  {layout === 'bare' ? <slot /> : (
+    <div class:list={['container', 'page-body', { 'is-wide': layout === 'wide', 'is-article': layout === 'article' }]}>
+      <div class="page-main"><slot /></div>
+      {layout === 'aside' && <Aside path={path} />}
+    </div>
+  )}
+  {closing && <Closing />}
+</Base>

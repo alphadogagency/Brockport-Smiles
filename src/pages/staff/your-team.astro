@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import { pages } from '../../lib/content';
+import team from '../../data/team.json';
+const page = pages['/staff/your-team/'];
+---
+<Page title={page.title} description={page.description} path={page.path} heading={page.h1.trim()} layout="wide">
+  <div class="prose team-intro" set:html={team.intro} />
+  {team.groups.map(group => (
+    <section class="team-group" aria-label={group.heading}>
+      <h2>{group.heading}</h2>
+      {group.members.map(member => (
+        <article class="team-member" data-reveal>
+          <div class="member-photo">
+            <div class="frames">
+              {member.portrait && <img src={member.portrait} alt={`${member.name}, ${member.role} at Brockport Smiles`} width="307" height="461" loading="lazy" decoding="async" />}
+              {member.candid && <img class="candid-photo" src={member.candid} alt={`${member.name} away from the office`} width="307" height="461" loading="lazy" decoding="async" />}
+            </div>
+            {member.portrait && member.candid && <button type="button" class="photo-swap" aria-pressed="false"><span class="when-portrait">See {member.name}’s Fun Side</span><span class="when-candid">Back To The Portrait</span></button>}
+          </div>
+          <div>
+            <h3>{member.name}</h3>
+            {member.role && <p class="member-role">{member.role}</p>}
+            <div class="prose" set:html={member.bio} />
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+</Page>

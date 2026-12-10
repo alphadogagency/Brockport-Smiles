@@ -1,0 +1,111 @@
+{
+ "intro": "<p> The Smile Makers at Brockport Smiles are a team of experienced and talented dental professionals that partner with\n    you to create a comfortable, stress-free, and positive dental experience. Our Brockport dental team is always\n    pleased to welcome new patients, and we look forward to developing a long-term relationship with you and your family.\n</p>",
+ "groups": [
+  {
+   "heading": "Dental Hygienists",
+   "members": [
+    {
+     "name": "Kellie",
+     "role": "Registered Dental Hygienist",
+     "portrait": "/custom/images/staff/kellie-n.jpg",
+     "candid": "/custom/images/staff/kellie-flip.jpg",
+     "bio": "<p>Kellie has been at the practice since 2010. She has nearly 20 years of experience and is certified to administer\n        nitrous oxide and local anesthesia.</p><p>Kellie loves being a part of our team, especially the opportunity to help our patients get cleaner, healthier\n        mouths. She not only cleans your teeth, she looks for signs of oral diseases such as gingivitis and provides\n        other preventive dental care. She also educates patients on ways to improve and maintain good oral health.</p><p>When she's not at work, you can find Kellie camping in the woods or skiing the slopes with her family. Her 5 year old\n        daughter is her pride and joy! </p>"
+    },
+    {
+     "name": "Taisha",
+     "role": "Dental Hygienist",
+     "portrait": "/custom/images/taisha2.jpg",
+     "candid": "/custom/images/staff/taisha-flip-coming-soon.jpg",
+     "bio": "<p>Taisha joined Brockport Smiles in the Spring of 2018. She chose to work in dentistry because she is a real people\n        person and genuinely enjoys helping others and getting to know them. Every day, Taisha is motivated to go to\n        work because she loves putting her oral hygiene skills and experience to good use, building relationships and\n        educating our patients.</p><p>Outside of dentistry, Taisha loves spending time with her husband of seven years, and her two little daughters\n        aged four and nine months keep her on her toes. Somehow, she also finds the time to volunteer to teach the Bible\n        to Spanish-speaking community members. She also loves cooking for others and spending time outdoors. </p>"
+    },
+    {
+     "name": "Savanah",
+     "role": "Registered Dental Hygienist",
+     "portrait": "/custom/images/staff/sav-n.jpg",
+     "candid": "/custom/images/staff/savanah-flip.jpg",
+     "bio": "<p>Savanah has been at Brockport Smiles since 2019! Savanah graduated from Monroe Community College with an Associate\n        of Applied Science in Dental Hygiene. She also has her anesthesia license.</p><p>She recently bought a house right here in Brockport! Savanah considers her mom to be one of her best friends and\n        loves trying new things in her spare time. If she could choose just one vacation destination, it would be\n        Hawaii, often recommended by her patients.</p>"
+    },
+    {
+     "name": "Samantha",
+     "role": "Registered Dental Hygienist",
+     "portrait": "/custom/images/staff/sam.jpg",
+     "candid": "/custom/images/staff/sam-flip.jpg",
+     "bio": "<p>Samantha joined Brockport Smiles in the fall of 2021. A Brockport High School alum, she eventually went on to get\n        her Bachelors of Hygiene from Herzing University.</p><p>She chose dentistry because it allows her to help people and utilize her artistic abilities. She loves giving\n        people an opportunity to live healthier lives and be confident in their smile. </p><p>A true animal lover, Samantha keeps busy with her dog and horse! She's also a die hard Syracuse basketball fan\n        and loves to watch the Bills. If she could take a vacation anywhere in the world she would choose the sandy\n        shores of Hawaii!</p>"
+    },
+    {
+     "name": "Kristina",
+     "role": "Registered Dental Hygienist",
+     "portrait": "/custom/images/staff/kris-n.jpg",
+     "candid": "/custom/images/staff/kristina-flip-coming-soon.jpg",
+     "bio": "<p>Meet our dedicated hygienist, a proud graduate of MCC's hygiene program with specialty certifications in nitrous\n        oxide and local anesthesia. She's always had a passion for helping others feel comfortable in the dental chair,\n        a calling inspired by the exceptional care she received growing up.</p><p>Outside work, she's an adventurous spirit who loves hiking, camping, and catching live music. When she's at home,\n        you'll find her reading or watching horror movies. She also dreams of traveling all over Asia and Europe.\n        Originally from Rochester and raised in Webster, she is proud to call Brockport home.</p>"
+    }
+   ]
+  },
+  {
+   "heading": "Office Staff",
+   "members": [
+    {
+     "name": "Katie",
+     "role": "Office Manager",
+     "portrait": "/custom/images/staff/katie-n2.jpg",
+     "candid": "/custom/images/staff/katie-flip-2.jpg",
+     "bio": "<p>Our office manager, Katie, recently celebrated her ten year anniversary at our office. She is a graduate of SUNY\n        College at Brockport and enjoys helping patients have a positive dental care experience.</p><p>Katie's role is to ensure that all our patients receive the highest levels of customer service when it comes to\n        appointment scheduling, financial arrangements, and other business related issues. She enjoys being able to form\n        relationships with patients and looks forward to coming to work every day.</p><p>When she's not in the office, Katie enjoys gardening, finding new ways to remodel her home and having retail\n        therapy sessions (a.k.a. shopping). She also has her hands full with two young children. </p>"
+    },
+    {
+     "name": "Sara",
+     "role": "Treatment Coordinator",
+     "portrait": "/custom/images/staff/sara-n.jpg",
+     "candid": "/custom/images/staff/taisha-flip-coming-soon.jpg",
+     "bio": "<p>Our compassionate Treatment Coordinator, Sara, began her journey into dentistry from a\n        personal place—overcoming her own dental challenges. She is committed to raising\n        awareness about the opportunities in modern dentistry, ensuring no one feels helpless\n        about their dental health.</p><p>Living in the heart of Brockport, her heart beats for her Brockport community, her\n        supportive coworkers, and the fulfillment her role brings.\n        Outside of work, Sara is a dedicated mother, enthusiastically supporting her daughter in\n        swimming and her son in hockey, while also enjoying camping trips with her family. Her\n        home, a haven of warmth and love, is shared with her husband Pete, their children Evan\n        (13) and Abby (11), Dexter the Mini Schnauzer, and Oliver the cat.</p><p>Dreaming of Paris, Sara's aspirations extend beyond her impactful career, reflecting her\n        desire for adventure and exploration.</p>"
+    },
+    {
+     "name": "Courtney",
+     "role": "Billing",
+     "portrait": "/custom/images/staff/court.jpg",
+     "candid": "/custom/images/staff/court-flip-2.jpg",
+     "bio": "<p>Courtney has been with us for over 13 years, serving as a receptionist before heading our billing department.\n        Before joining our team, Courtney earned her Associate's degree in Medical Administration and Humanities.</p><p>Her favorite part of the job is meeting and interacting with patients every day. She enjoys helping our patients\n        find ways to be able to receive the care they deserve.</p><p>Out of the office, Courtney enjoys reading and spending time with her two active kids, including the yearly\n        family vacation to Disney World. She is also a professional deal finder and does all of our shopping for our\n        annual adopt a child at Christmas event!</p>"
+    }
+   ]
+  },
+  {
+   "heading": "Dental Assistants",
+   "members": [
+    {
+     "name": "Felicia",
+     "role": "Dental Assistant",
+     "portrait": "/custom/images/staff/felicia-n.jpg",
+     "candid": "/custom/images/staff/felicia-flip.jpg",
+     "bio": "<p>Felicia is a certified Dental Assistant by the Dental Assistant National Board. With nearly ten years on our\n        team, she loves making long-term relationships with her patients and helping them feel at ease and\n        comfortable. She also enjoys educating patients on the benefits of good oral health and how to care for their\n        teeth. </p><p>Although she loves working with her amazing team here, when she is not working she enjoys spending time with her\n        family, including her three girls. </p>"
+    },
+    {
+     "name": "Mary",
+     "role": "Dental Assistant",
+     "portrait": "/custom/images/staff/mary-n.jpg",
+     "candid": "/custom/images/staff/mary-flip.jpg",
+     "bio": "<p>Mary has been a part of the Maxwell Thaney, DDS team for almost eight years. With a New York State Dental\n        Assisting License and certification from the Dental Assisting National Board, Mary enjoys helping patients\n        achieve excellent oral health. What she loves most about her job is working alongside the doctors to provide\n        best care possible for the patient. </p><p>In her spare time, she likes to take her children to sporting events, reading and shopping. She is also our\n        resident handy man… she can fix anything!</p>"
+    },
+    {
+     "name": "Theresa",
+     "role": "Certified Dental Assistant",
+     "portrait": "/custom/images/staff/tess-n.jpg",
+     "candid": "/custom/images/staff/theresa-flip.jpg",
+     "bio": "<p>Theresa chose to work in dentistry as a way to help people feel good about themselves. She began to pursue\n        dentistry as an adult through the BOCES program. Theresa loves coming to work every day because she knows that\n        her efforts result in a beautiful smile. She enjoys seeing the results of her patient's hard work and their\n        appreciation of a job well done. She has been with our team since 2019 and is Dr. Barber's left hand.</p><p>Her idea of a perfectly relaxing day is watching a movie or taking a bike ride with her husband Justin and kids\n        Devin, Kelsey, and Ella.</p>"
+    },
+    {
+     "name": "Toni",
+     "role": "Dental Assistant",
+     "portrait": "/custom/images/staff/toni-n.jpg",
+     "candid": "/custom/images/staff/toni-flip-coming-soon.jpg",
+     "bio": "<p>Meet Toni, one of our outstanding dental assistants who brings a warm and compassionate approach to dental care.\n        She loves helping patients understand the dentist is not a scary place and ensuring they are as comfortable and\n        happy as possible. </p><p>Originally from Phoenix, Arizona, Toni moved to Rochester at age 12 and now calls Greece home. When she's not\n        making our patients smile, she spends time with her fiancé Mike, their two-year-old son Luca, and their two\n        cats, Hayabusa and Kabuki.</p>"
+    },
+    {
+     "name": "Anthony",
+     "role": "Registered Dental Hygienist",
+     "portrait": "/custom/images/staff/anthony.jpg",
+     "candid": "/custom/images/staff/toni-flip-coming-soon.jpg",
+     "bio": "<p>Anthony is a dedicated dental hygienist who takes pride in helping patients feel comfortable while achieving\n        healthy, confident smiles. Originally from Rochester, he grew up in Greece and now calls Brockport home. He\n        enjoys building relationships with patients and being part of a team that makes a positive impact on the\n        community.</p><p>Outside the office, He enjoys spending time with his wife, Carlee, and their one-year-old sheltie, Sadie. On\n        Sundays, you’ll often find him relaxing at home, especially during football season, with good food and a\n        game on. If he could choose anywhere to travel, Greece is at the top of his list, and if he had a superpower, it\n        would definitely be flying to get there faster!</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { APPOINTMENT, PHONE_DISPLAY, PHONE_HREF, sectionFor, type NavLink } from '../data/site';
+interface Props { heading: string; path: string; lead?: string; actions?: boolean; photo?: boolean; crumbs?: NavLink[]; meta?: string }
+const { heading, path, lead, actions = false, photo = true, crumbs, meta } = Astro.props;
+const section = sectionFor(path);
+const trail: NavLink[] = crumbs ?? (section.crumb && section.crumb[1] !== path ? [section.crumb] : []);
+const image = photo ? section.image : undefined;
+const widePhoto = !!image && image.w / image.h > 1.9;
+---
+<section class:list={['page-hero', { 'long-title': heading.length > 34 }]} aria-labelledby="page-heading">
+  <div class:list={['container', 'page-hero-inner', { 'no-photo': !image, 'has-wide-photo': widePhoto }]}>
+    <div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li>{trail.map(([label, href]) => <li><a href={href}>{label}</a></li>)}<li aria-current="page">{heading}</li></ol>
+      </nav>
+      <h1 id="page-heading">{heading}</h1>
+      {meta && <p class="post-meta">{meta}</p>}
+      {lead && <p class="page-lead">{lead}</p>}
+      {actions && <div class="page-hero-actions"><a class="button" href={APPOINTMENT}>Request An Appointment <Icon /></a><a class="hero-call" href={PHONE_HREF}>Or Call {PHONE_DISPLAY}</a></div>}
+      <slot />
+    </div>
+    {image && <div class:list={['page-hero-photo', { 'is-wide': widePhoto }]}><img src={image.src} alt={image.alt} width={image.w} height={image.h} fetchpriority="high" /></div>}
+  </div>
+</section>
