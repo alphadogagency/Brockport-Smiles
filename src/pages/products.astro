@@ -8,6 +8,7 @@ const page = pages['/products/'];
 const size = (src: string | null) => (src && (sizes as Record<string, number[]>)[src]) || [400, 400];
 ---
 <Page title={page.title} description={page.description} path="/products/" heading={page.h1} layout="wide" photo={false} crumbs={[['New Patients', '/about-us/new-patients/']]}>
+  <p class="affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
   {page.html && <div class="prose" set:html={page.html} />}
   <nav class="product-jump" aria-label="Product Categories">{products.map(group => <a href={`#${group.id}`}>{group.heading}</a>)}</nav>
   {products.map(group => (

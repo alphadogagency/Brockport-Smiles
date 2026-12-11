@@ -1,10 +1,12 @@
 ---
+import { legal } from '../data/legal';
 import Page from '../layouts/Page.astro';
 import VisitDetails from '../components/VisitDetails.astro';
 import Faq from '../components/Faq.astro';
 import CareGroup from '../components/CareGroup.astro';
 import { faqs } from '../data/faqs';
 import { towns } from '../data/towns';
+import { answers } from '../data/answers';
 import { pages, enhance, arrange } from '../lib/content';
 import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 
@@ -25,7 +27,7 @@ const care = /^\/(dental-care|improve|services)\//.test(page.path);
 const feature = new Set(['/about-us/forms/', '/directions/', '/contact/appointment-form/', '/contact/contact-form/', '/ice-cream/', '/landing-ty/']).has(page.path);
 const hasBody = visit.has(page.path) || !!forms[page.path];
 const layout = feature ? (hasBody ? 'wide' : 'bare') : wide.has(page.path) ? 'wide' : 'aside';
-let html = page.html;
+let html = legal[page.path] ?? page.html;
 if (visit.has(page.path)) {
   // Address, hours and map come from the single shared source so they can never disagree with the footer or schema.
   html = html.replace(/<div class="embed embed-map"[\s\S]*?<\/div>/g, '');
@@ -57,6 +59,8 @@ const tour = page.path === '/portfolio/office-tour/' ? [
   ['/images/state-street-treatment-room-2.webp', 'Treatment room with a dental chair, monitor and wood cabinetry', 1600, 1067],
   ['/images/state-street-office.webp', 'Clinical hallway with numbered treatment rooms at Brockport Smiles', 900, 1350],
 ] as [string, string, number, number][] : [];
+// Question pages that point at this page are linked back from it, so they are reachable without sitting in the menu.
+const relatedAnswers = answers.filter(item => item.related.some(([, href]) => href === page.path) && !['/staff/', '/directions/', '/about-us/forms/'].includes(page.path));
 ---
 <Page title={page.title} description={page.description} path={page.path} heading={page.h1} layout={layout} actions={care} photo={!noPhoto.has(page.path)} schema={schema} feature={feature}>
   {feature && html.trim() && <div slot="hero" class:list={['prose', 'hero-prose', slugClass]} set:html={enhance(html)} />}
@@ -91,6 +95,12 @@ const tour = page.path === '/portfolio/office-tour/' ? [
   )}
   {care && <CareGroup path={page.path} />}
   {questions.length > 0 && <Faq items={questions} />}
+  {relatedAnswers.length > 0 && (
+    <nav class="town-links" aria-label="Common Questions">
+      <h2>Common Questions</h2>
+      <p>{relatedAnswers.map(item => <a href={`/${item.slug}/`}>{item.heading}</a>)}</p>
+    </nav>
+  )}
   {visit.has(page.path) && <VisitDetails />}
   {areas && <nav class="town-links" aria-label="Communities We Serve"><h2>Communities We Serve</h2><p>{towns.map(item => <a href={`/about-us/${item.slug}/`}>{item.name}</a>)}<a href="/dentist-in-brockport/">Brockport</a></p></nav>}
 </Page>
