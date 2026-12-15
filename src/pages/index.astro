@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Results from '../components/Results.astro';
 import { SITE, APPOINTMENT, DIRECTIONS, PHONE_HREF, hours } from '../data/site';
 
 const title = 'Dentist in Brockport, NY | Brockport Smiles';
@@ -76,9 +77,11 @@ const serviceLinks = [
       <span class="circle-arrow"><Icon /></span>
     </a>
     <div class="service-list" data-reveal>
-      {serviceLinks.map(([name, path]) => <a href="${path}">{name}<Icon /></a>)}
+      {serviceLinks.map(([name, path]) => <a href={path}>{name}<Icon /></a>)}
     </div>
   </section>
+
+  <Results path="/" home />
 
   <section class="new-patients-section container section-space" aria-labelledby="welcome-heading">
     <div class="welcome-panel" data-reveal="up">
