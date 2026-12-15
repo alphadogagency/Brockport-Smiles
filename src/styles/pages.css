@@ -608,3 +608,10 @@
     .prose table.compare tbody td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
   }
 }
+
+/* Payment page: online payment options (December 14) */
+@layer components {
+  .prose #pay-online { scroll-margin-top: 120px; }
+  .prose .pay-options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .prose .pay-options .button { color: #2d3a2c; text-decoration: none; }
+}

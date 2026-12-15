@@ -8,7 +8,7 @@ import { faqs } from '../data/faqs';
 import { towns } from '../data/towns';
 import { answers } from '../data/answers';
 import { pages, enhance, arrange } from '../lib/content';
-import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
+import { PHONE_DISPLAY, PHONE_HREF, PAY_ONLINE } from '../data/site';
 
 const wide = new Set(['/portfolio/community-events/', '/our-technology/', '/opportunities/', '/landing-general/', '/landing-apnea/', '/landing-cosmetic/', '/before-after/', '/portfolio/smile-gallery/', '/portfolio/community/', '/reviews/', '/careers/', '/dental-care/trial-smile/', '/portfolio/office-tour/', '/locations/', '/directions/', '/about-us/our-office/', '/contact/contact-form/', '/contact/appointment-form/']);
 const noPhoto = new Set(['/privacy/', '/accessibility/', '/before-after/', '/portfolio/smile-gallery/', '/reviews/']);
@@ -28,6 +28,10 @@ const feature = new Set(['/about-us/forms/', '/directions/', '/contact/appointme
 const hasBody = visit.has(page.path) || !!forms[page.path];
 const layout = feature ? (hasBody ? 'wide' : 'bare') : wide.has(page.path) ? 'wide' : 'aside';
 let html = legal[page.path] ?? page.html;
+if (page.path === '/about-us/payment/') {
+  // Katie, December 14: list the card payment and CareCredit payment links together.
+  html = html.replace('<h3>Care Credit Pay Now</h3>', `<h3 id="pay-online">Pay Online</h3><p>Pay your Brockport Smiles balance online by card or through CareCredit.</p><p class="pay-options"><a class="button" href="${PAY_ONLINE}" rel="noopener" target="_blank">Pay By Card</a></p><h3>Care Credit Pay Now</h3>`);
+}
 if (visit.has(page.path)) {
   // Address, hours and map come from the single shared source so they can never disagree with the footer or schema.
   html = html.replace(/<div class="embed embed-map"[\s\S]*?<\/div>/g, '');

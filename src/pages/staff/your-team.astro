@@ -4,7 +4,7 @@ import { pages } from '../../lib/content';
 import team from '../../data/team.json';
 const page = pages['/staff/your-team/'];
 // Preferred 2025 portraits supplied by the practice; members without one keep their current photo.
-const preferred = new Set(['Kellie', 'Savanah', 'Samantha', 'Kristina', 'Katie', 'Sara', 'Felicia', 'Mary', 'Theresa', 'Toni', 'Anthony']);
+const preferred = new Set(['Kellie', 'Savanah', 'Samantha', 'Kristina', 'Katie', 'Sara', 'Felicia', 'Mary', 'Tess', 'Toni', 'Anthony']);
 const portraitFor = (member: { name: string; portrait?: string | null }) => preferred.has(member.name) ? `/images/team/${member.name.toLowerCase()}.webp` : member.portrait;
 ---
 <Page title={page.title} description={page.description} path={page.path} heading={page.h1.trim()} layout="wide" photo={false}>

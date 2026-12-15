@@ -81,7 +81,7 @@ export const nav: NavGroup[] = [
     ['Directions', '/directions/'],
     ['Contact Us', '/contact/contact-form/'],
     ['Request An Appointment', APPOINTMENT],
-    ['Pay Online', PAY_ONLINE],
+    ['Pay Online', '/about-us/payment/#pay-online'],
   ] },
 ];
 
