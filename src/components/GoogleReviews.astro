@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+// Five-star reviews copied word for word from the practice's Google profile on December 16, 2026.
+// Reviewer names are shortened to first name and last initial.
+const GOOGLE = 'https://www.google.com/maps?cid=1703987564314179678';
+type Review = [name: string, text: string];
+const rows: Review[][] = [
+  [
+    ['Katt', 'I have only had a good experience with Brockport Smiles. The people here are phenomenal! Friendly, kind, understanding, and Dr. Thaney is excellent at explaining everything in a chill, non-judgemental and non-patronising way. They make me feel more at home here than Ive ever felt at a dentist office ever.'],
+    ['Cheyenne R.', 'Very punctual, kind, and great with my kiddo. He was nervous going in and left saying “that was fun”. Never heard the dentist described that way but I’ll take it. Very clean office and explained everything as going.'],
+    ['Joshua Z.', 'Brockport Smiles was a wonderful experience. All of the staff was extremely friendly and made the office feel more like a home than a typical dental office. Dr. Thaney had some amazing bed side manner as well!'],
+    ['Jessica K.', 'Everyone i encountered was amazing. I neglected to go to the dentist for over 15 years due to fear and anxiety of the dentist. My very first appointment they put me at ease. Highly recommended'],
+    ['Samantha B.', 'Dr. Thaney, Dr. Barber, and the entire staff are truly the best at what they do! They stay up to date with the latest technology, and every time I visit, my anxiety is eased thanks to their compassion and kindness. You will not be disappointed — you’ll be in great hands!'],
+    ['Shelley M.', 'Terrific staff! The staff is always helpful, patient and listen to your concerns. They make sure you are comfortable while doing any procedure. Beautiful new office as well.'],
+  ],
+  [
+    ['Marcia M.', 'Every person I spoke with was so understanding, helpful, encouraging and non- judgemental. The dentist office has never been my favorite place but I felt so comfortable. When I left I felt hopeful. Thank you all!'],
+    ['Heather K.', 'Amazing dentist office. My whole family loves this office. My teenage children both said it was the best experience they have ever had. They are so kind and judgment free.'],
+    ['Keith S.', 'Excellent dentist and overall experience. The staff is kind, courteous, and professional, and the hygienists always provide a thorough cleaning. They take the time to answer questions and offer helpful recommendations without ever making you feel pressured. Highly recommend!'],
+    ['Olivia F.', 'Dr. Thaney and his entire staff are amazing. For someone who has anxiety surrounding dentists, I loved his work and felt so comfortable and understood. Highly recommend you switch to Brockport Smiles!'],
+    ['Caila B.', 'My first appointment was nothing but exceptional. All staff was not only friendly, but personable, relatable, and showed that they really cared. Their process is thorough and conversational, allowing you to be informed and make your own decisions. So glad my family has moved over to this office!'],
+    ['Stephen C.', 'Friendly, professional staff and excellent care. Accommodating with appointments, and everyone is welcoming and helpful. I’ve had nothing but positive experiences at Brockport Smiles and would highly recommend them.'],
+  ],
+];
+---
+<section class="greviews" aria-labelledby="greviews-heading">
+  <div class="greviews-intro" data-reveal>
+    <h2 id="greviews-heading">What Our Patients <em>Say.</em></h2>
+    <div>
+      <p><strong>4.9 out of 5</strong> from 1,030 Google reviews, as of December 16, 2026. These are a few of them, word for word.</p>
+      <a class="text-link" href={GOOGLE} rel="noopener" target="_blank">Read All Reviews On Google <Icon /></a>
+    </div>
+  </div>
+  <div class="greviews-rows" data-reveal="up">
+    {rows.map((row, r) => (
+      <div class:list={['greviews-row', { 'greviews-reverse': r === 1 }]}>
+        {[0, 1].map((copy) => (
+          <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+            {row.map(([name, text]) => (
+              <li>
+                <span class="greviews-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote>{text}</blockquote>
+                <p class="greviews-by">
+                  <span>{name}</span>
+                  <span class="greviews-source"><svg viewBox="0 0 48 48" width="15" height="15" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.700-2.100 5-4.400 6.600v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.100z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.500-3.800-12.200-9H4.500v5.700C8.100 41.100 15.500 46 24 46z"/><path fill="#FBBC05" d="M11.800 28.300c-.4-1.300-.7-2.800-.7-4.300s.3-2.900.7-4.300V14H4.500C3 17 2.100 20.400 2.100 24s.9 7 2.400 10l7.300-5.700z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.100 29.900 2 24 2 15.500 2 8.100 6.900 4.500 14l7.300 5.700c1.700-5.200 6.500-9 12.200-9z"/></svg>Google Review</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))}
+  </div>
+  <button class="greviews-toggle" type="button" aria-pressed="false" hidden>Pause Reviews</button>
+</section>
+<script is:inline>
+  (() => {
+    const section = document.querySelector('.greviews');
+    const button = section && section.querySelector('.greviews-toggle');
+    if (!button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const paused = section.classList.toggle('is-paused');
+      button.setAttribute('aria-pressed', String(paused));
+      button.textContent = paused ? 'Play Reviews' : 'Pause Reviews';
+    });
+  })();
+</script>

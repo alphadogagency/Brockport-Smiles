@@ -647,3 +647,37 @@
     .results-pair img { border-radius: 14px; }
   }
 }
+
+/* Google review cards on the reviews page */
+.greviews { margin-bottom: clamp(48px, 6vw, 88px); }
+.greviews-intro { display: flex; justify-content: space-between; align-items: end; gap: 24px 60px; flex-wrap: wrap; margin-bottom: clamp(26px, 3vw, 44px); }
+.greviews-intro h2 { font-size: clamp(36px, 4vw, 56px); }
+.greviews-intro h2 em { color: #536d2c; }
+.greviews-intro > div { max-width: 420px; }
+.greviews-intro p { color: var(--muted); font-size: 15px; }
+.greviews-intro p strong { color: var(--ink); }
+.greviews-intro .text-link { margin-top: 18px; }
+.greviews-rows { display: grid; gap: 18px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.greviews-row { display: flex; width: max-content; animation: greviews-slide 80s linear infinite; }
+.greviews-row.greviews-reverse { animation-direction: reverse; }
+.greviews-row ul { display: flex; gap: 18px; padding: 0 18px 0 0; margin: 0; list-style: none; }
+.greviews-row li { display: flex; flex-direction: column; width: 360px; padding: 28px 28px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 26px; }
+.greviews-stars { color: #f5b400; font-size: 18px; letter-spacing: .14em; line-height: 1; }
+.greviews-row blockquote { margin: 16px 0 22px; font-size: 15px; line-height: 1.65; color: var(--ink); }
+.greviews-by { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 650; }
+.greviews-source { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.greviews-rows:hover .greviews-row, .greviews-rows:focus-within .greviews-row, .greviews.is-paused .greviews-row { animation-play-state: paused; }
+.greviews-toggle { margin-top: 22px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.greviews-toggle:hover { background: var(--green-light); }
+@keyframes greviews-slide { to { transform: translateX(-50%); } }
+@media (max-width: 640px) {
+  .greviews-row li { width: 290px; padding: 22px 22px 18px; border-radius: 22px; }
+  .greviews-row { animation-duration: 64s; }
+  .greviews-rows { -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .greviews-row li { width: 270px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greviews-rows { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-bottom: 10px; }
+  .greviews-row { animation: none; }
+  .greviews-row ul[aria-hidden='true'] { display: none; }
+}

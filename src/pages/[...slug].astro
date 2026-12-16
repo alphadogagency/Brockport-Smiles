@@ -5,6 +5,7 @@ import VisitDetails from '../components/VisitDetails.astro';
 import Faq from '../components/Faq.astro';
 import CareGroup from '../components/CareGroup.astro';
 import Results from '../components/Results.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import { faqs } from '../data/faqs';
 import { towns } from '../data/towns';
 import { answers } from '../data/answers';
@@ -87,6 +88,7 @@ const relatedAnswers = answers.filter(item => item.related.some(([, href]) => hr
       </div>
     </section>
   )}
+  {page.path === '/reviews/' && <GoogleReviews />}
   {(!feature || formHeading) && (
   <div class:list={[{ 'intro-split': split }]}>
     {!feature && html.trim() && <div class:list={['prose', slugClass]} set:html={enhance(html)} />}
