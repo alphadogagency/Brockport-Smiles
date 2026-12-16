@@ -9,7 +9,7 @@ export type Answer = {
   faqs: Faq[]; faqHeading: string; related: [string, string][];
 };
 const PHONE = '(585) 637-6884';
-const pay = 'We accept most dental insurance and submit claims on your behalf. Our office does not participate with Medicaid. Financing is available through CareCredit and Compassion Finance, and we offer the Brockport Smiles in-house savings plan.';
+const pay = 'We accept most dental insurance and submit claims on your behalf. Our office does not participate with Medicaid. Financing is available through CareCredit and Compassionate Finance, and we offer the Brockport Smiles in-house savings plan.';
 const hoursLine = 'Monday 8:00 AM to 5:00 PM. Tuesday through Thursday 7:30 AM to 4:30 PM. Closed Friday through Sunday.';
 
 export const answers: Answer[] = [
@@ -56,7 +56,7 @@ export const answers: Answer[] = [
     answer: 'There is no single price for full mouth dental implants. The cost depends on the number of implants needed and the type of implants used. At Brockport Smiles in Brockport, NY, in Monroe County west of Rochester, we offer complimentary implant consultations and review your options and the costs with you before any treatment begins.',
     sections: [
       { heading: 'What Affects The Cost', html: '<ul><li><strong>The number of implants.</strong> <a href="/services/all-on-4/">All-on-4</a> supports a full set of upper or lower teeth on four implants. <a href="/services/all-on-6/">All-on-6</a> uses six implants per jaw.</li><li><strong>The type of implants and teeth.</strong> A fixed set of teeth and an <a href="/dental-care/dentures/">implant-supported denture</a> are different treatments.</li><li><strong>One jaw or both.</strong> Treatment can replace the upper teeth, the lower teeth or both.</li><li><strong>Care needed first.</strong> Some patients need teeth removed or other care before implants. All-on-6 may reduce the need for preliminary bone grafting.</li></ul>' },
-      { heading: 'How We Help You Pay For Care', html: `<p>${pay}</p><ul><li>Where insurance is involved, we can estimate in advance how much your plan may cover and what your portion would be. A check of your benefits is complimentary.</li><li><a href="/about-us/payment/">Payment plans and financing</a> are available through CareCredit and Compassion Finance.</li><li>The <a href="/savings-plan/">Brockport Smiles savings plan</a> is open to patients without insurance, and to some patients whose coverage is limited.</li></ul>` },
+      { heading: 'How We Help You Pay For Care', html: `<p>${pay}</p><ul><li>Where insurance is involved, we can estimate in advance how much your plan may cover and what your portion would be. A check of your benefits is complimentary.</li><li><a href="/about-us/payment/">Payment plans and financing</a> are available through CareCredit and Compassionate Finance.</li><li>The <a href="/savings-plan/">Brockport Smiles savings plan</a> is open to patients without insurance, and to some patients whose coverage is limited.</li></ul>` },
       { heading: 'Getting A Real Number', html: '<p>The only accurate price is one based on your own mouth. At a complimentary implant consultation, one of our dentists evaluates whether implants are right for you, explains the options and reviews the costs so you can make an informed decision. <a href="/contact/appointment-form/">Request a consultation</a> or call <a href="tel:+15856376884">(585) 637-6884</a>.</p>' },
     ],
     faqHeading: 'Questions About Implant Costs',
@@ -64,7 +64,7 @@ export const answers: Answer[] = [
       ['How Much Do Full Mouth Dental Implants Cost?', 'The cost depends on the number of implants needed and the type of implants used, so it differs from patient to patient. We review your options and the costs with you before any treatment begins.'],
       ['Is The Implant Consultation Free?', 'Yes. We offer complimentary consultations and evaluations to see if dental implants are right for you.'],
       ['Does Dental Insurance Cover Dental Implants?', 'Each plan uses different percentages, deductibles and maximums. We can estimate in advance how much your insurance may cover and your portion of the treatment. Our office does not participate with Medicaid.'],
-      ['Do You Offer Financing For Dental Implants?', 'Yes. Payment plans and financing are available through CareCredit and Compassion Finance, and we offer the Brockport Smiles in-house savings plan.'],
+      ['Do You Offer Financing For Dental Implants?', 'Yes. Payment plans and financing are available through CareCredit and Compassionate Finance, and we offer the Brockport Smiles in-house savings plan.'],
       ['How Far Is Brockport Smiles From Rochester?', 'Our office is at 133 State Street in Brockport, NY, in Monroe County west of Rochester.'],
     ],
     related: [['Dental Implants', '/dental-care/dental-implants/'], ['All-on-4', '/services/all-on-4/'], ['All-on-6', '/services/all-on-6/'], ['Payment Options', '/about-us/payment/'], ['Savings Plan', '/savings-plan/']],
@@ -113,7 +113,7 @@ export const answers: Answer[] = [
     answer: 'Yes. Brockport Smiles is accepting new patients, children and adults, at 133 State Street in Brockport, NY. We accept most dental insurance and submit claims on your behalf. Our office does not participate with Medicaid. Call (585) 637-6884 or request an appointment online.',
     sections: [
       { heading: 'Insurance And Medicaid', html: '<p>We accept most dental insurance and work with your provider by submitting claims on your behalf. Our office does not participate with Medicaid. We can estimate in advance how much your insurance may cover, and a check of your benefits is complimentary. <a href="/about-us/payment/">See payment and insurance information</a>.</p>' },
-      { heading: 'If You Do Not Have Insurance', html: '<p>The <a href="/savings-plan/">Brockport Smiles savings plan</a> is our in-house plan for patients without insurance. Payment plans and financing are also available through CareCredit and Compassion Finance.</p>' },
+      { heading: 'If You Do Not Have Insurance', html: '<p>The <a href="/savings-plan/">Brockport Smiles savings plan</a> is our in-house plan for patients without insurance. Payment plans and financing are also available through CareCredit and Compassionate Finance.</p>' },
       { heading: 'What Happens At Your First Visit', html: '<ol><li>We review your health history and take dental x-rays.</li><li>A dental hygienist cleans your teeth.</li><li>One of our dentists examines your teeth and answers your questions.</li></ol><p>It is a get-acquainted visit, so please share any dental problems you are having. You can <a href="/about-us/forms/">complete your patient forms</a> ahead of time. <a href="/about-us/new-patients/">Read more about your first visit</a>.</p>' },
       { heading: 'If It Has Been A While', html: '<p>Our office is a no judgment zone. If anxiety has kept you away, we take the time to find solutions, and we offer <a href="/dental-care/sedation-dentistry/">sedation dentistry</a> so you can get the care you need comfortably.</p>' },
     ],

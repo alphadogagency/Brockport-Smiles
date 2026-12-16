@@ -2,7 +2,7 @@
 // or on its payment, new-patient and technology pages. Nothing here adds a new claim, price or credential.
 export type Faq = [question: string, answer: string];
 const consult = 'Call (585) 637-6884 or request an appointment online and our team will find a time that works for you.';
-const cost = 'We review your options and the costs with you before any treatment begins. We accept most dental insurance, submit claims on your behalf, and offer financing through CareCredit and Compassion Finance, plus our in-house savings plan. Our office does not participate with Medicaid.';
+const cost = 'We review your options and the costs with you before any treatment begins. We accept most dental insurance, submit claims on your behalf, and offer financing through CareCredit and Compassionate Finance, plus our in-house savings plan. Our office does not participate with Medicaid.';
 const anxious = 'Yes. We offer nitrous oxide and oral conscious sedation, and every sedated patient is monitored throughout the visit. Tell us how you feel about dental care and we will plan around it, without judgment.';
 
 export const faqs: Record<string, Faq[]> = {
