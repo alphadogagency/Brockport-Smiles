@@ -1,0 +1,13 @@
+---
+// Ad landing pages: every button dials the tracked campaign number and carries a unique data-cta for call tracking.
+import Icon from './Icon.astro';
+interface Props { cta: string; label?: string; large?: boolean; tel: string; display: string }
+const { cta, tel, display, label = `Call ${display}`, large = false } = Astro.props;
+const showsNumber = label.includes(display);
+// Keep the phone number on one line when a long label wraps.
+const [before, after] = showsNumber ? label.split(display) : [label, ''];
+---
+<div class="lp-cta">
+  <a class:list={['button', 'lp-call', { 'lp-call-large': large }]} href={tel} data-cta={cta}><Icon name="phone" /><span>{before}{showsNumber && <span class="lp-nowrap">{display}</span>}{after}</span></a>
+  {!showsNumber && <p class="lp-dial">Or Dial <strong>{display}</strong></p>}
+</div>

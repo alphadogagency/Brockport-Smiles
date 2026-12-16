@@ -1,0 +1,432 @@
+---
+// Google Ads landing page for the implants ad group. Phone calls are the only goal:
+// one tracked number, no site navigation, no forms. Copy comes from the campaign brief (December 16, 2026).
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/manrope';
+import '../../styles/global.css';
+import '../../styles/pages.css';
+import '../../styles/landing.css';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CallButton from '../../components/CallButton.astro';
+import { SITE } from '../../data/site';
+
+const TEL = 'tel:+15852995488';
+const NUMBER = '(585) 299-5488';
+const GTM_ID = 'GTM-WM3V4GZN';
+const call = { tel: TEL, display: NUMBER };
+const canonical = `${SITE}/ppc/implants/`;
+
+// Sections the practice still has to confirm before the ads go live. Set to false to leave one out.
+const show = { video: true, reviews: true };
+
+const title = 'Dental Implants in Brockport, NY | Brockport Smiles';
+const description = 'Replace missing teeth or loose dentures with dental implants in Brockport, NY. Free consultation and financing available. Call (585) 299-5488.';
+
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Dentist', name: 'Brockport Smiles', url: canonical, telephone: '+1-585-299-5488',
+  address: { '@type': 'PostalAddress', streetAddress: '133 State Street', addressLocality: 'Brockport', addressRegion: 'NY', postalCode: '14420', addressCountry: 'US' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '08:00', closes: '17:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday'], opens: '07:30', closes: '16:30' },
+  ],
+};
+
+const needs = [
+  { title: 'One Missing Tooth', text: 'A single tooth implant fills the gap with a post, connector and crown.', href: '#single-tooth' },
+  { title: 'Loose Dentures', text: 'Implant dentures snap onto implants for a more secure fit.', href: '#implant-dentures' },
+  { title: 'Most Or All Teeth Missing', text: 'A fixed full arch of teeth supported by four or six implants.', href: '#full-arch' },
+];
+
+const compare = [
+  { name: 'Traditional Dentures', replaces: 'Several or all teeth', held: 'Fit, suction, adhesive or clasps', out: 'Yes', surgery: 'Usually not, unless teeth are removed', cost: 'Usually lowest' },
+  { name: 'Snap-In Implant Dentures', replaces: 'All teeth in an arch', held: 'Implants', out: 'Yes', surgery: 'Yes', cost: 'More than traditional dentures' },
+  { name: 'Fixed Full-Arch Implants', replaces: 'All teeth in an arch', held: 'Implants', out: 'No', surgery: 'Yes', cost: 'Usually highest' },
+  { name: 'Single Tooth Implant', replaces: 'One tooth', held: 'One implant', out: 'No', surgery: 'Yes', cost: 'Depends on the case' },
+];
+
+// Word for word from the practice's Google reviews. Do not edit, shorten or combine.
+const reviews = [
+  { name: 'Katt', text: 'I have only had a good experience with Brockport Smiles. The people here are phenomenal! Friendly, kind, understanding, and Dr. Thaney is excellent at explaining everything in a chill, non-judgemental and non-patronising way. They make me feel more at home here than Ive ever felt at a dentist office ever.' },
+  { name: 'Andrea R.', text: 'I used to get such bad anxiety about going to the dentist. Every time I go I have the best experience. Kristina usually does my 6 month cleanings and she remembers the littlest details, it makes me feel comfortable and excited to go! Love it here!! 10/10 especially the new location it is super accommodating!' },
+  { name: 'Janine C.', text: "Wow! Just had my first appointment to establish dental care at Brockport Smiles. From the moment Sara greeted me at the front desk I felt instantly at ease and welcome. Sam, my hygienist, was amazing at explaining everything that we had to accomplish all while doing it with a smile, and made me feel so comfortable and cared for. Dr. Barber spent time getting to know me and my goals of care. This was an exceptional experience! If I worked in this field, Brockport Smiles would be a place I would love to work at. I can't thank them enough." },
+  { name: 'Shelley M.', text: 'Terrific staff! The staff is always helpful, patient and listen to your concerns. They make sure you are comfortable while doing any procedure. Beautiful new office as well.' },
+];
+
+const steps = [
+  { title: 'Call Us.', text: 'Tell our team what is going on and pick a time that works.' },
+  { title: 'Come In.', text: 'We look at your teeth and health history and listen to your goals.' },
+  { title: 'Get A Clear Plan.', text: 'We explain your options, costs and ways to pay. You decide what comes next.' },
+];
+
+const faqs: [string, string][] = [
+  ['How Much Does A Single Tooth Implant Cost?', 'It depends on the tooth, the type of implant and any care needed first. We will review your cost at a free consultation before treatment begins.'],
+  ['Am I A Candidate For Dental Implants?', 'Most people who are healthy enough to have a tooth removed are likely candidates. An exam is the only way to know for sure.'],
+  ['What Is The Best Way To Replace A Missing Tooth?', 'Common choices are an implant, a bridge or a partial denture. The right one depends on your mouth, health and budget.'],
+  ['Are Snap-In Dentures The Same As Permanent Dentures?', 'Not quite. Snap-in dentures attach to implants but come out for cleaning. Fixed full-arch teeth stay in and are removed only by a dentist.'],
+  ['Can I Get Implants If I Already Wear Dentures?', 'Often, yes. Implants may be able to secure a denture or support a fixed set of teeth.'],
+  ['What If I Am Nervous?', 'We offer nitrous oxide and oral sedation, plus a no-judgment approach.'],
+  ['Do You Take Insurance Or Offer Financing?', 'We accept many dental insurance plans and offer financing. Call and we will help check your benefits.'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="preload" as="image" href="/images/ppc/implants-team-906.webp" imagesrcset="/images/ppc/implants-team-640.webp 640w, /images/ppc/implants-team-906.webp 906w" imagesizes="(max-width: 900px) 100vw, 46vw" fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <!-- Google Tag Manager. Loads with storage denied until the visitor accepts optional cookies; ad personalization stays off. -->
+    <script is:inline define:vars={{ GTM_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      try {
+        if (localStorage.getItem('brockport-smiles-cookie-preference-v1') === 'accepted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted' });
+      } catch (e) { /* Storage can be blocked; consent stays denied. */ }
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+      document.head.appendChild(tag);
+    </script>
+    <noscript><style>.lp-callbar { transform: none !important; visibility: visible !important; }</style></noscript>
+  </head>
+  <body class="lp">
+    <a class="skip-link" href="#main">Skip To Content</a>
+
+    <header class="lp-header">
+      <div class="lp-header-inner">
+        <img class="lp-logo" src="/images/ppc/logo.webp" alt="Brockport Smiles" width="360" height="138" />
+        <div class="lp-header-call">
+          <span>New Patients Call</span>
+          <a class="button lp-call lp-call-header" href={TEL} data-cta="header" aria-label={`Call ${NUMBER}`}><Icon name="phone" /><span class="lp-wide">Call {NUMBER}</span><span class="lp-narrow">Call Now</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="lp-hero">
+        <div class="container lp-hero-grid">
+          <div class="lp-hero-copy">
+            <p class="lp-eyebrow">Brockport Smiles | Brockport, NY</p>
+            <h1>Dental Implants In Brockport, NY</h1>
+            <p class="lp-lead">Replace one missing tooth, several teeth, or a loose denture. Start with a free dental implant consultation and get clear answers on your options and cost.</p>
+            <div class="lp-hero-cta" id="hero-cta">
+              <CallButton cta="hero" {...call} />
+              <p class="lp-under">Free implant consultation. Mon 8am-5pm, Tue-Thu 7:30am-4:30pm.</p>
+            </div>
+          </div>
+          <figure class="lp-hero-photo">
+            <img src="/images/ppc/implants-team-906.webp" srcset="/images/ppc/implants-team-640.webp 640w, /images/ppc/implants-team-906.webp 906w" sizes="(max-width: 900px) 100vw, 46vw" alt="The Brockport Smiles dental team" width="906" height="716" fetchpriority="high" />
+          </figure>
+          <ul class="lp-trust">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z" /></svg>Caring for local smiles since 1943</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10.5h18M7 15h4" /></svg>Financing available</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 10h.01M15 10h.01" /></svg>Sedation options for nervous patients</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="lp-section lp-needs" aria-labelledby="needs-heading">
+        <div class="container" data-reveal>
+          <h2 id="needs-heading">Which Tooth Replacement Do You Need?</h2>
+          <ul class="lp-need-list">
+            {needs.map(need => (
+              <li><a href={need.href}><h3>{need.title}</h3><p>{need.text}</p><span class="lp-jump">See This Option <Icon name="chevron" /></span></a></li>
+            ))}
+          </ul>
+          <div class="lp-center">
+            <p class="lp-prompt">Not sure? That is what the free consultation is for.</p>
+            <CallButton cta="options" label="Call To Discuss Your Options" {...call} />
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section lp-cost" aria-labelledby="cost-heading">
+        <div class="container lp-cost-grid">
+          <div data-reveal="left">
+            <h2 id="cost-heading">How Much Do Dental Implants Cost?</h2>
+            <p>Dental implant price depends on your mouth and your goals, so an honest answer starts with an exam. Your cost depends on:</p>
+            <ul class="lp-checks">
+              <li><strong>How many teeth</strong> you need to replace</li>
+              <li><strong>How many implants</strong> are needed to support them</li>
+              <li><strong>What type of teeth</strong> go on top: a single crown, a snap-in denture, or a fixed full arch</li>
+              <li><strong>Any care needed first</strong>, such as removing a tooth</li>
+            </ul>
+            <p>At your free consultation, we review your options and costs <strong>before</strong> any treatment begins.</p>
+          </div>
+          <aside class="lp-pay" aria-labelledby="pay-heading" data-reveal="right">
+            <h3 id="pay-heading">Ways To Pay</h3>
+            <ul class="lp-checks">
+              <li>Financing through CareCredit and Compassionate Finance</li>
+              <li>Payment plans</li>
+              <li>In-house savings plan if you do not have dental insurance</li>
+              <li>A free check of your dental insurance benefits</li>
+            </ul>
+            <p class="lp-fine">Financing is subject to approval. Insurance coverage varies by plan. Brockport Smiles does not participate with Medicaid.</p>
+            <CallButton cta="cost" label="Call About Implant Costs" {...call} />
+          </aside>
+        </div>
+      </section>
+
+      <section class="lp-section lp-options" aria-labelledby="options-heading">
+        <div class="container">
+          <h2 id="options-heading" data-reveal>Dental Implant Options At Brockport Smiles</h2>
+
+          <article class="lp-option" id="single-tooth" data-reveal>
+            <div class="lp-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label="Drawing of a single tooth implant: a crown, a connector and a post below the gum line">
+                <path class="ghost" d="M34 52c0-12 10-19 22-19s22 7 22 19c0 18-5 33-8 49H42c-3-16-8-31-8-49Z" />
+                <path class="ghost" d="M162 52c0-12 10-19 22-19s22 7 22 19c0 18-5 33-8 49h-28c-3-16-8-31-8-49Z" />
+                <path class="fill" d="M94 44c0-13 12-21 26-21s26 8 26 21c0 17-5 29-9 42h-34c-4-13-9-25-9-42Z" />
+                <rect class="plain" x="108" y="86" width="24" height="15" rx="3" />
+                <path class="gum" d="M18 108c34-9 68-9 102 0s68 9 102 0" />
+                <path class="plain" d="M109 114h22l-3 58c0 6-3 9-8 9s-8-3-8-9Z" />
+                <path d="M110 128h20M111 142h18M112 156h16" />
+              </svg>
+            </div>
+            <div class="lp-option-copy">
+              <h3>Single Tooth Implant</h3>
+              <p>Need to replace a missing tooth? A tooth implant has three parts: a titanium post that acts like the root, a connector, and a crown that looks like a natural tooth. It fills the gap without relying on the teeth next to it for support.</p>
+              <p>Leaving a gap can let nearby teeth shift, which can affect your bite and make cleaning harder.</p>
+            </div>
+          </article>
+
+          <article class="lp-option lp-option-flip" id="implant-dentures" data-reveal>
+            <div class="lp-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label="Drawing of a snap-in denture above two implants that hold it in place">
+                {[0, 1, 2, 3, 4, 5].map(i => <rect class="plain" x={42 + i * 26.5} y="22" width="23" height="36" rx="9" />)}
+                <rect class="fill" x="32" y="52" width="176" height="24" rx="12" />
+                <path class="dash" d="M84 80v18M156 80v18" />
+                <circle class="plain" cx="84" cy="106" r="7" /><circle class="plain" cx="156" cy="106" r="7" />
+                <path class="gum" d="M18 124c34-8 68-8 102 0s68 8 102 0" />
+                <path class="plain" d="M76 130h16l-2 44c0 5-3 7-6 7s-6-2-6-7Z" /><path class="plain" d="M148 130h16l-2 44c0 5-3 7-6 7s-6-2-6-7Z" />
+                <path d="M77 144h14M78 158h12M149 144h14M150 158h12" />
+              </svg>
+            </div>
+            <div class="lp-option-copy">
+              <h3>Implant Dentures (Snap-In Dentures)</h3>
+              <p>Tired of dentures that slip? Implant supported dentures attach to dental implants in your jaw. You may have heard them called snap in dentures or snap on dentures, because they click into place and come out for cleaning.</p>
+              <p>Implants help keep a denture from slipping, so you can eat and speak with more confidence.</p>
+            </div>
+          </article>
+
+          <article class="lp-option" id="full-arch" data-reveal>
+            <div class="lp-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label="Drawing of a fixed full arch of teeth supported by four implants">
+                {[0, 1, 2, 3, 4, 5].map(i => <rect class="plain" x={42 + i * 26.5} y="30" width="23" height="36" rx="9" />)}
+                <rect class="fill" x="32" y="60" width="176" height="24" rx="12" />
+                <path class="gum" d="M18 98c34-8 68-8 102 0s68 8 102 0" />
+                {[58, 99, 141, 182].map(x => <><path class="plain" d={`M${x - 8} 84h16l-2 82c0 5-3 7-6 7s-6-2-6-7Z`} /><path d={`M${x - 7} 114h14M${x - 6} 130h12M${x - 6} 146h12`} /></>)}
+              </svg>
+            </div>
+            <div class="lp-option-copy">
+              <h3>Full-Arch Implants (Permanent Dentures)</h3>
+              <p>People searching for "permanent dentures" usually want teeth that stay in. Full-arch options such as All-on-4 and All-on-6 use four or six implants to support a complete upper or lower set of teeth. They are fixed in place, so you do not take them out at night.</p>
+            </div>
+          </article>
+
+          <div class="lp-center" data-reveal><CallButton cta="implant-types" {...call} /></div>
+        </div>
+      </section>
+
+      {show.video && (
+        <section class="lp-section lp-video" aria-labelledby="video-heading">
+          <div class="container lp-video-grid" data-reveal>
+            <div>
+              <h2 id="video-heading">Dr. Thaney Explains Dental Implants</h2>
+              <p>Hear from Dr. Max Thaney about what dental implants are and how they can change patients' lives.</p>
+              <CallButton cta="video" label={`Have Questions? Call ${NUMBER}`} {...call} />
+            </div>
+            <div class="embed embed-video" data-video="NOMPwSjRgrQ" data-title="Dr. Thaney Explains Dental Implants">
+              <div class="embed-facade">
+                <img src="/images/video/NOMPwSjRgrQ.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+                <button type="button" class="embed-load">Play Video</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="lp-section lp-compare" aria-labelledby="compare-heading">
+        <div class="container" data-reveal>
+          <h2 id="compare-heading">Dentures Vs. Implants: What Is The Difference?</h2>
+          <table class="lp-table">
+            <thead>
+              <tr><th scope="col">Option</th><th scope="col">Replaces</th><th scope="col">Held In By</th><th scope="col">Comes Out For Cleaning</th><th scope="col">Surgery Needed</th><th scope="col">Upfront Cost</th></tr>
+            </thead>
+            <tbody>
+              {compare.map(row => (
+                <tr>
+                  <th scope="row">{row.name}</th>
+                  <td data-label="Replaces">{row.replaces}</td>
+                  <td data-label="Held In By">{row.held}</td>
+                  <td data-label="Comes Out For Cleaning">{row.out}</td>
+                  <td data-label="Surgery Needed">{row.surgery}</td>
+                  <td data-label="Upfront Cost">{row.cost}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div class="lp-center">
+            <p class="lp-prompt">Not everyone needs the same solution. We will explain the pros and cons of each so you can decide.</p>
+            <CallButton cta="comparison" label="Call To Compare Your Options" {...call} />
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section lp-doctors" aria-labelledby="doctors-heading">
+        <div class="container">
+          <h2 id="doctors-heading" data-reveal>Meet Your Brockport Dentists</h2>
+          <div class="lp-doctor-grid">
+            <article data-reveal="left">
+              <img src="/images/ppc/dr-thaney.webp" alt="Dr. Maxwell Thaney" width="480" height="600" loading="lazy" decoding="async" />
+              <h3>Maxwell Thaney, DDS</h3>
+              <p>Dr. Thaney has practiced in the Rochester area since 2004. He earned his DDS at Case Western Reserve and takes continuing education courses year-round.</p>
+            </article>
+            <article data-reveal="right">
+              <img src="/images/ppc/dr-barber.webp" alt="Dr. Lindsey Barber" width="480" height="600" loading="lazy" decoding="async" />
+              <h3>Lindsey Barber, DDS</h3>
+              <p>Dr. Barber attended the Stony Brook University School of Dental Medicine and is a member of the American Dental Association.</p>
+            </article>
+          </div>
+          <p class="lp-nervous" data-reveal><strong>Nervous about the dentist?</strong> You are not alone, and you will not be judged. We offer nitrous oxide and oral sedation to help you relax.</p>
+        </div>
+      </section>
+
+      {show.reviews && (
+        <section class="lp-section lp-reviews" aria-labelledby="reviews-heading">
+          <div class="container" data-reveal>
+            <h2 id="reviews-heading">What Our Patients Say</h2>
+            <ul class="lp-review-list">
+              {reviews.map(review => (
+                <li><blockquote><p>"{review.text}"</p></blockquote><p class="lp-review-name"><strong>{review.name}</strong>, Google review</p></li>
+              ))}
+            </ul>
+            <p class="lp-fine lp-center-text">Reviews reflect individual experiences with our practice and are not specific to implant treatment. Results vary.</p>
+            <div class="lp-center"><CallButton cta="reviews" {...call} /></div>
+          </div>
+        </section>
+      )}
+
+      <section class="lp-section lp-steps" aria-labelledby="steps-heading">
+        <div class="container" data-reveal>
+          <h2 id="steps-heading">Your Free Dental Implant Consultation</h2>
+          <ol class="lp-step-list">
+            {steps.map((step, index) => <li><span class="lp-step-number" aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+          </ol>
+          <div class="lp-center"><CallButton cta="consultation" label="Call To Book Your Free Consultation" {...call} /></div>
+        </div>
+      </section>
+
+      <section class="lp-section lp-faq">
+        <div class="container"><Faq items={faqs} heading="Dental Implant Questions" /></div>
+      </section>
+
+      <section class="lp-final" aria-labelledby="final-heading">
+        <div class="container lp-final-grid" data-reveal>
+          <div>
+            <h2 id="final-heading">Ready To Talk About Dental Implants?</h2>
+            <p>Call Brockport Smiles for a free consultation.</p>
+            <a class="button lp-call lp-call-large" href={TEL} data-cta="final" aria-label={`Call ${NUMBER}`}><Icon name="phone" /><span>{NUMBER}</span></a>
+            <p class="lp-final-details">Mon 8am-5pm | Tue-Thu 7:30am-4:30pm<br />133 State Street, Brockport, NY 14420</p>
+          </div>
+          <img src="/images/ppc/front-desk.webp" alt="The front desk team at Brockport Smiles" width="720" height="900" loading="lazy" decoding="async" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-footer">
+      <div class="container">
+        <img class="lp-logo" src="/images/ppc/logo.webp" alt="Brockport Smiles" width="360" height="138" loading="lazy" />
+        <p><strong>Brockport Smiles</strong><br />133 State Street, Brockport, NY 14420<br />{NUMBER}<br />Mon 8am-5pm | Tue-Thu 7:30am-4:30pm</p>
+        <p class="lp-fine">This page is general information and not dental advice. Implant treatment involves surgery, and results vary. A dentist will review risks and alternatives with you.</p>
+        <p class="lp-footer-links"><a href="/privacy/">Privacy Policy</a><a href="/accessibility/">Accessibility Policy</a><button id="privacy-settings" hidden>Cookie Preferences</button><span>© {new Date().getFullYear()} Brockport Smiles</span></p>
+      </div>
+    </footer>
+
+    <a class="lp-callbar" href={TEL} data-cta="sticky-mobile"><Icon name="phone" /><span>Call {NUMBER}</span></a>
+
+    <aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden>
+      <h2 id="cookie-heading">Your Privacy, Your Choice.</h2>
+      <p>Choose whether to allow optional cookies, such as ad measurement and embedded video. <a href="/privacy/">Privacy Policy</a></p>
+      <div><button class="cookie-button" data-consent="rejected">Reject Optional</button><button class="cookie-button cookie-accept" data-consent="accepted">Accept Optional</button></div>
+    </aside>
+
+    <script>
+      // One event per call button click, read by Tag Manager.
+      type Layer = { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+      const layer = window as unknown as Layer;
+      document.addEventListener('click', event => {
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="tel:"]') : null;
+        if (!link) return;
+        layer.dataLayer = layer.dataLayer || [];
+        layer.dataLayer.push({ event: 'click_to_call', cta_location: link.dataset.cta || 'unknown' });
+      });
+
+      // Sticky mobile call bar: appears once the first call button has scrolled out of view.
+      const bar = document.querySelector<HTMLElement>('.lp-callbar');
+      const heroCta = document.querySelector<HTMLElement>('#hero-cta .lp-call');
+      if (bar && heroCta && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          const on = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          bar.classList.toggle('is-visible', on);
+          document.body.classList.toggle('callbar-on', on);
+        }).observe(heroCta);
+      } else if (bar) { bar.classList.add('is-visible'); document.body.classList.add('callbar-on'); }
+
+      // Cookie choice: same saved preference as the rest of the site.
+      const notice = document.querySelector<HTMLElement>('#cookie-notice');
+      const preferences = document.querySelector<HTMLButtonElement>('#privacy-settings');
+      const consentKey = 'brockport-smiles-cookie-preference-v1';
+      let saved = '';
+      try { saved = localStorage.getItem(consentKey) || ''; } catch { /* Private browsing can block storage; controls still work. */ }
+      if (notice && preferences) {
+        preferences.hidden = false;
+        notice.hidden = ['accepted', 'rejected'].includes(saved);
+        preferences.addEventListener('click', () => { notice.hidden = false; notice.querySelector<HTMLButtonElement>('button')?.focus(); });
+        notice.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(button => button.addEventListener('click', () => {
+          const choice = button.dataset.consent!;
+          try { localStorage.setItem(consentKey, choice); } catch { /* The in-session choice still closes the notice. */ }
+          const state = choice === 'accepted' ? 'granted' : 'denied';
+          layer.gtag?.('consent', 'update', { ad_storage: state, ad_user_data: state, analytics_storage: state });
+          notice.hidden = true;
+        }));
+      }
+
+      // Video: only a thumbnail loads at first. The player is added when the visitor presses play.
+      document.querySelectorAll<HTMLElement>('.embed-video').forEach(box => box.querySelector<HTMLButtonElement>('.embed-load')?.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?rel=0&autoplay=1&cc_load_policy=1`;
+        frame.title = box.dataset.title || 'Brockport Smiles Video';
+        frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.querySelector('.embed-facade')?.remove();
+        box.prepend(frame);
+        frame.focus();
+      }));
+
+      // Sections fade in as they come into view. Skipped for reduced motion.
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const groups = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        const reveal = (element: HTMLElement) => { element.classList.remove('reveal-pending'); observer.unobserve(element); };
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) reveal(entry.target as HTMLElement); }), { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+        groups.forEach(group => { if (group.getBoundingClientRect().top > innerHeight + 20) { group.classList.add('reveal-pending'); observer.observe(group); } });
+        document.addEventListener('focusin', event => { if (event.target instanceof Element) { const group = event.target.closest<HTMLElement>('[data-reveal]'); if (group) reveal(group); } });
+        // Jump links land on a section that may still be hidden: show it straight away.
+        window.addEventListener('hashchange', () => { const target = document.getElementById(location.hash.slice(1)); if (target?.matches('[data-reveal]')) reveal(target); });
+        window.addEventListener('beforeprint', () => groups.forEach(reveal));
+      }
+    </script>
+  </body>
+</html>
