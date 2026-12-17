@@ -1,36 +1,19 @@
 ---
-// Google Ads landing page for the implants ad group. Phone calls are the only goal:
-// one tracked number, no site navigation, no forms. Copy comes from the campaign brief (December 16, 2026).
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/manrope';
-import '../../styles/global.css';
-import '../../styles/pages.css';
-import '../../styles/landing.css';
+// Google Ads landing page for the implants ad group. Copy comes from the campaign brief (December 16, 2026).
+import Landing from '../../layouts/Landing.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
-import CallButton from '../../components/CallButton.astro';
-import { SITE } from '../../data/site';
+import CallButton from '../../components/landing/CallButton.astro';
+import Reviews from '../../components/landing/Reviews.astro';
+import { phones } from '../../data/landing';
 
-const TEL = 'tel:+15852995488';
-const NUMBER = '(585) 299-5488';
-const GTM_ID = 'GTM-WM3V4GZN';
-const call = { tel: TEL, display: NUMBER };
-const canonical = `${SITE}/ppc/implants/`;
+const call = phones.implants;
+const TEL = call.tel;
+const NUMBER = call.display;
 
 // Sections the practice still has to confirm before the ads go live. Set to false to leave one out.
 const show = { video: true, reviews: true };
 
-const title = 'Dental Implants in Brockport, NY | Brockport Smiles';
-const description = 'Replace missing teeth or loose dentures with dental implants in Brockport, NY. Free consultation and financing available. Call (585) 299-5488.';
-
-const schema = {
-  '@context': 'https://schema.org', '@type': 'Dentist', name: 'Brockport Smiles', url: canonical, telephone: '+1-585-299-5488',
-  address: { '@type': 'PostalAddress', streetAddress: '133 State Street', addressLocality: 'Brockport', addressRegion: 'NY', postalCode: '14420', addressCountry: 'US' },
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '08:00', closes: '17:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday'], opens: '07:30', closes: '16:30' },
-  ],
-};
 
 const needs = [
   { title: 'One Missing Tooth', text: 'A single tooth implant fills the gap with a post, connector and crown.', href: '#single-tooth' },
@@ -43,14 +26,6 @@ const compare = [
   { name: 'Snap-In Implant Dentures', replaces: 'All teeth in an arch', held: 'Implants', out: 'Yes', surgery: 'Yes', cost: 'More than traditional dentures' },
   { name: 'Fixed Full-Arch Implants', replaces: 'All teeth in an arch', held: 'Implants', out: 'No', surgery: 'Yes', cost: 'Usually highest' },
   { name: 'Single Tooth Implant', replaces: 'One tooth', held: 'One implant', out: 'No', surgery: 'Yes', cost: 'Depends on the case' },
-];
-
-// Word for word from the practice's Google reviews. Do not edit, shorten or combine.
-const reviews = [
-  { name: 'Katt', text: 'I have only had a good experience with Brockport Smiles. The people here are phenomenal! Friendly, kind, understanding, and Dr. Thaney is excellent at explaining everything in a chill, non-judgemental and non-patronising way. They make me feel more at home here than Ive ever felt at a dentist office ever.' },
-  { name: 'Andrea R.', text: 'I used to get such bad anxiety about going to the dentist. Every time I go I have the best experience. Kristina usually does my 6 month cleanings and she remembers the littlest details, it makes me feel comfortable and excited to go! Love it here!! 10/10 especially the new location it is super accommodating!' },
-  { name: 'Janine C.', text: "Wow! Just had my first appointment to establish dental care at Brockport Smiles. From the moment Sara greeted me at the front desk I felt instantly at ease and welcome. Sam, my hygienist, was amazing at explaining everything that we had to accomplish all while doing it with a smile, and made me feel so comfortable and cared for. Dr. Barber spent time getting to know me and my goals of care. This was an exceptional experience! If I worked in this field, Brockport Smiles would be a place I would love to work at. I can't thank them enough." },
-  { name: 'Shelley M.', text: 'Terrific staff! The staff is always helpful, patient and listen to your concerns. They make sure you are comfortable while doing any procedure. Beautiful new office as well.' },
 ];
 
 const steps = [
@@ -69,50 +44,7 @@ const faqs: [string, string][] = [
   ['Do You Take Insurance Or Offer Financing?', 'We accept many dental insurance plans and offer financing. Call and we will help check your benefits.'],
 ];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#f8f8f2" />
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <link rel="preload" as="image" href="/images/ppc/implants-team-906.webp" imagesrcset="/images/ppc/implants-team-640.webp 640w, /images/ppc/implants-team-906.webp 906w" imagesizes="(max-width: 900px) 100vw, 46vw" fetchpriority="high" />
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <!-- Google Tag Manager. Loads with storage denied until the visitor accepts optional cookies; ad personalization stays off. -->
-    <script is:inline define:vars={{ GTM_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-      try {
-        if (localStorage.getItem('brockport-smiles-cookie-preference-v1') === 'accepted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted' });
-      } catch (e) { /* Storage can be blocked; consent stays denied. */ }
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      var tag = document.createElement('script');
-      tag.async = true;
-      tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
-      document.head.appendChild(tag);
-    </script>
-    <noscript><style>.lp-callbar { transform: none !important; visibility: visible !important; }</style></noscript>
-  </head>
-  <body class="lp">
-    <a class="skip-link" href="#main">Skip To Content</a>
-
-    <header class="lp-header">
-      <div class="lp-header-inner">
-        <img class="lp-logo" src="/images/ppc/logo.webp" alt="Brockport Smiles" width="360" height="138" />
-        <div class="lp-header-call">
-          <span>New Patients Call</span>
-          <a class="button lp-call lp-call-header" href={TEL} data-cta="header" aria-label={`Call ${NUMBER}`}><Icon name="phone" /><span class="lp-wide">Call {NUMBER}</span><span class="lp-narrow">Call Now</span></a>
-        </div>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
+<Landing slug="implants" title="Dental Implants in Brockport, NY | Brockport Smiles" description={`Replace missing teeth or loose dentures with dental implants in Brockport, NY. Free consultation and financing available. Call ${NUMBER}.`} phone={call} footerNote="This page is general information and not dental advice. Implant treatment involves surgery, and results vary. A dentist will review risks and alternatives with you." hero={{ src: '/images/ppc/implants-team-906.webp', srcset: '/images/ppc/implants-team-640.webp 640w, /images/ppc/implants-team-906.webp 906w', sizes: '(max-width: 900px) 100vw, 46vw' }}>
       <section class="lp-hero">
         <div class="container lp-hero-grid">
           <div class="lp-hero-copy">
@@ -302,20 +234,7 @@ const faqs: [string, string][] = [
         </div>
       </section>
 
-      {show.reviews && (
-        <section class="lp-section lp-reviews" aria-labelledby="reviews-heading">
-          <div class="container" data-reveal>
-            <h2 id="reviews-heading">What Our Patients Say</h2>
-            <ul class="lp-review-list">
-              {reviews.map(review => (
-                <li><blockquote><p>"{review.text}"</p></blockquote><p class="lp-review-name"><strong>{review.name}</strong>, Google review</p></li>
-              ))}
-            </ul>
-            <p class="lp-fine lp-center-text">Reviews reflect individual experiences with our practice and are not specific to implant treatment. Results vary.</p>
-            <div class="lp-center"><CallButton cta="reviews" {...call} /></div>
-          </div>
-        </section>
-      )}
+      {show.reviews && <Reviews order={['Katt', 'Andrea R.', 'Janine C.', 'Shelley M.']} note="Reviews reflect individual experiences with our practice and are not specific to implant treatment. Results vary." phone={call} />}
 
       <section class="lp-section lp-steps" aria-labelledby="steps-heading">
         <div class="container" data-reveal>
@@ -342,91 +261,4 @@ const faqs: [string, string][] = [
           <img src="/images/ppc/front-desk.webp" alt="The front desk team at Brockport Smiles" width="720" height="900" loading="lazy" decoding="async" />
         </div>
       </section>
-    </main>
-
-    <footer class="lp-footer">
-      <div class="container">
-        <img class="lp-logo" src="/images/ppc/logo.webp" alt="Brockport Smiles" width="360" height="138" loading="lazy" />
-        <p><strong>Brockport Smiles</strong><br />133 State Street, Brockport, NY 14420<br />{NUMBER}<br />Mon 8am-5pm | Tue-Thu 7:30am-4:30pm</p>
-        <p class="lp-fine">This page is general information and not dental advice. Implant treatment involves surgery, and results vary. A dentist will review risks and alternatives with you.</p>
-        <p class="lp-footer-links"><a href="/privacy/">Privacy Policy</a><a href="/accessibility/">Accessibility Policy</a><button id="privacy-settings" hidden>Cookie Preferences</button><span>© {new Date().getFullYear()} Brockport Smiles</span></p>
-      </div>
-    </footer>
-
-    <a class="lp-callbar" href={TEL} data-cta="sticky-mobile"><Icon name="phone" /><span>Call {NUMBER}</span></a>
-
-    <aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden>
-      <h2 id="cookie-heading">Your Privacy, Your Choice.</h2>
-      <p>Choose whether to allow optional cookies, such as ad measurement and embedded video. <a href="/privacy/">Privacy Policy</a></p>
-      <div><button class="cookie-button" data-consent="rejected">Reject Optional</button><button class="cookie-button cookie-accept" data-consent="accepted">Accept Optional</button></div>
-    </aside>
-
-    <script>
-      // One event per call button click, read by Tag Manager.
-      type Layer = { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
-      const layer = window as unknown as Layer;
-      document.addEventListener('click', event => {
-        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="tel:"]') : null;
-        if (!link) return;
-        layer.dataLayer = layer.dataLayer || [];
-        layer.dataLayer.push({ event: 'click_to_call', cta_location: link.dataset.cta || 'unknown' });
-      });
-
-      // Sticky mobile call bar: appears once the first call button has scrolled out of view.
-      const bar = document.querySelector<HTMLElement>('.lp-callbar');
-      const heroCta = document.querySelector<HTMLElement>('#hero-cta .lp-call');
-      if (bar && heroCta && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          const on = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          bar.classList.toggle('is-visible', on);
-          document.body.classList.toggle('callbar-on', on);
-        }).observe(heroCta);
-      } else if (bar) { bar.classList.add('is-visible'); document.body.classList.add('callbar-on'); }
-
-      // Cookie choice: same saved preference as the rest of the site.
-      const notice = document.querySelector<HTMLElement>('#cookie-notice');
-      const preferences = document.querySelector<HTMLButtonElement>('#privacy-settings');
-      const consentKey = 'brockport-smiles-cookie-preference-v1';
-      let saved = '';
-      try { saved = localStorage.getItem(consentKey) || ''; } catch { /* Private browsing can block storage; controls still work. */ }
-      if (notice && preferences) {
-        preferences.hidden = false;
-        notice.hidden = ['accepted', 'rejected'].includes(saved);
-        preferences.addEventListener('click', () => { notice.hidden = false; notice.querySelector<HTMLButtonElement>('button')?.focus(); });
-        notice.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(button => button.addEventListener('click', () => {
-          const choice = button.dataset.consent!;
-          try { localStorage.setItem(consentKey, choice); } catch { /* The in-session choice still closes the notice. */ }
-          const state = choice === 'accepted' ? 'granted' : 'denied';
-          layer.gtag?.('consent', 'update', { ad_storage: state, ad_user_data: state, analytics_storage: state });
-          notice.hidden = true;
-        }));
-      }
-
-      // Video: only a thumbnail loads at first. The player is added when the visitor presses play.
-      document.querySelectorAll<HTMLElement>('.embed-video').forEach(box => box.querySelector<HTMLButtonElement>('.embed-load')?.addEventListener('click', () => {
-        const frame = document.createElement('iframe');
-        frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?rel=0&autoplay=1&cc_load_policy=1`;
-        frame.title = box.dataset.title || 'Brockport Smiles Video';
-        frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        box.querySelector('.embed-facade')?.remove();
-        box.prepend(frame);
-        frame.focus();
-      }));
-
-      // Sections fade in as they come into view. Skipped for reduced motion.
-      const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      const groups = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
-      if (!motion.matches && 'IntersectionObserver' in window) {
-        const reveal = (element: HTMLElement) => { element.classList.remove('reveal-pending'); observer.unobserve(element); };
-        const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) reveal(entry.target as HTMLElement); }), { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
-        groups.forEach(group => { if (group.getBoundingClientRect().top > innerHeight + 20) { group.classList.add('reveal-pending'); observer.observe(group); } });
-        document.addEventListener('focusin', event => { if (event.target instanceof Element) { const group = event.target.closest<HTMLElement>('[data-reveal]'); if (group) reveal(group); } });
-        // Jump links land on a section that may still be hidden: show it straight away.
-        window.addEventListener('hashchange', () => { const target = document.getElementById(location.hash.slice(1)); if (target?.matches('[data-reveal]')) reveal(target); });
-        window.addEventListener('beforeprint', () => groups.forEach(reveal));
-      }
-    </script>
-  </body>
-</html>
+</Landing>

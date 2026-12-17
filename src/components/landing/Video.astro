@@ -1,0 +1,21 @@
+---
+import CallButton from './CallButton.astro';
+import type { Phone } from '../../data/landing';
+interface Props { heading: string; text?: string; video: string; phone: Phone }
+const { heading, text, video, phone } = Astro.props;
+---
+<section class="lp-section lp-video" aria-labelledby="video-heading">
+  <div class="container lp-video-grid" data-reveal>
+    <div>
+      <h2 id="video-heading">{heading}</h2>
+      {text && <p>{text}</p>}
+      <CallButton cta="video" label={`Have Questions? Call ${phone.display}`} {...phone} />
+    </div>
+    <div class="embed embed-video" data-video={video} data-title={heading}>
+      <div class="embed-facade">
+        <img src={`/images/video/${video}.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+        <button type="button" class="embed-load">Play Video</button>
+      </div>
+    </div>
+  </div>
+</section>

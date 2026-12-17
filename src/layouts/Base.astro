@@ -3,6 +3,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource-variable/manrope';
 import Icon from '../components/Icon.astro';
+import TagManager from '../components/TagManager.astro';
 import '../styles/global.css';
 import '../styles/pages.css';
 import { SITE, PREVIEW, PHONE_DISPLAY, PHONE_HREF, APPOINTMENT, DIRECTIONS, PAY_ONLINE, hours, nav, practiceSchema } from '../data/site';
@@ -39,6 +40,7 @@ const graphs = [practiceSchema, ...schema];
     <meta property="og:image" content={`${SITE}${image}`} />
     <link rel="icon" type="image/png" href="/images/favicon.png" />
     {graphs.map(graph => <script type="application/ld+json" set:html={JSON.stringify(graph)} />)}
+    <TagManager />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip To Content</a>
@@ -100,7 +102,7 @@ const graphs = [practiceSchema, ...schema];
 
     <aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden>
       <h2 id="cookie-heading">Your Privacy, Your Choice.</h2>
-      <p>Choose whether to allow optional cookies, such as embedded videos and maps. Essential site features stay available either way. <a href="/privacy/">Privacy Policy</a></p>
+      <p>Choose whether to allow optional cookies, such as visit and ad measurement, embedded videos and maps. Essential site features stay available either way. <a href="/privacy/">Privacy Policy</a></p>
       <div><button class="cookie-button" data-consent="rejected">Reject Optional</button><button class="cookie-button cookie-accept" data-consent="accepted">Accept Optional</button></div>
     </aside>
 
@@ -172,6 +174,9 @@ const graphs = [practiceSchema, ...schema];
           const choice = button.dataset.consent!;
           try { localStorage.setItem(consentKey, choice); } catch { /* The in-session choice still closes the notice. */ }
           if (choice === 'accepted') loadAllEmbeds();
+          // Tag Manager: measurement storage follows the same choice; ad personalization stays off.
+          const state = choice === 'accepted' ? 'granted' : 'denied';
+          (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.('consent', 'update', { ad_storage: state, ad_user_data: state, analytics_storage: state });
           notice.hidden = true;
           if (returningFocus) preferences.focus();
         }));

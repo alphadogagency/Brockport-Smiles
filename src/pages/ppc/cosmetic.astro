@@ -1,0 +1,158 @@
+---
+// Google Ads landing page for the cosmetic and veneers ad group. Copy comes from the campaign brief (December 17, 2026).
+// The exam and X-ray condition always stays in the same sentence as "free". The page never says "free consultation".
+import Landing from '../../layouts/Landing.astro';
+import Faq from '../../components/Faq.astro';
+import CallButton from '../../components/landing/CallButton.astro';
+import Hero from '../../components/landing/Hero.astro';
+import Results from '../../components/landing/Results.astro';
+import Compare from '../../components/landing/Compare.astro';
+import Reviews from '../../components/landing/Reviews.astro';
+import Final from '../../components/landing/Final.astro';
+import { phones } from '../../data/landing';
+
+const call = phones.cosmetic;
+
+// Sections the practice still has to confirm before the ads go live. Set to false to leave one out.
+const show = { results: true, trialSmile: true, reviews: true };
+
+const trialSteps = [
+  { title: 'Tell Us What You Want To Change.', text: 'Shape, color, length, gaps or all of it.' },
+  { title: 'We Design Your Preview.', text: 'We use 3D digital smile design based on your goals and facial features.' },
+  { title: 'You Review It.', text: 'Share what you like and ask for changes before treatment starts.' },
+];
+
+const visitSteps = [
+  { title: 'Call Us.', text: 'Tell us what you would like to change about your smile.' },
+  { title: 'Come In For An Exam.', text: 'We check that your teeth and gums are healthy enough for cosmetic work.' },
+  { title: 'See Your Options.', text: 'Preview your smile, go over costs and take the time you need to decide.' },
+];
+
+const faqs: [string, string][] = [
+  ['How Much Are Veneers?', 'It depends on how many teeth you want to change, the material and any care needed first. We go over your cost before treatment begins.'],
+  ['Will Veneers Look Fake?', 'They are custom made in a color and shape chosen with you. A Trial Smile lets you preview the look and ask for changes first.'],
+  ['Do Veneers Ruin Your Teeth?', 'A small amount of enamel is usually removed so the veneer fits well. That makes veneers a long-term commitment. We use minimal preparation and will explain what your teeth need.'],
+  ['How Long Do Veneers Last?', 'They are long-lasting with good care, but they do not last forever and may need replacing one day. Grinding your teeth can shorten their life.'],
+  ['How Can I Fix A Chipped Tooth?', 'A small chip may only need bonding. A larger one may need a veneer or crown.'],
+  ['Can I Close A Gap Without Braces?', 'Often, yes. Bonding or veneers can hide small gaps. Larger gaps may be better treated by straightening.'],
+  ['Does Insurance Cover Veneers?', 'Often not, when the treatment is only for looks. We offer financing and payment plans.'],
+];
+---
+<Landing slug="cosmetic" title="Veneers & Cosmetic Dentist in Brockport, NY | Brockport Smiles" description={`Preview your new smile before you commit. Veneers, bonding and whitening in Brockport, NY. Financing available. Call ${call.display}.`} phone={call} footerNote="This page is general information and not dental advice. Results vary. A dentist will review risks and alternatives with you." hero={{ src: '/images/ppc/welcome-room-940.webp', srcset: '/images/ppc/welcome-room-640.webp 640w, /images/ppc/welcome-room-940.webp 940w', sizes: '(max-width: 900px) 100vw, 46vw' }}>
+  <Hero heading="Veneers And Cosmetic Dentistry In Brockport, NY" lead={show.trialSmile ? 'See a preview of your new smile before you commit. Your Trial Smile is free when you book an exam and any necessary X-rays.' : 'Natural-looking veneers, bonding and whitening, planned around your goals and budget.'} under={show.trialSmile ? 'Ask about a Trial Smile. Mon 8am-5pm, Tue-Thu 7:30am-4:30pm.' : 'Mon 8am-5pm, Tue-Thu 7:30am-4:30pm.'} trust={['Veneers, bonding and whitening in one office', 'Financing available', 'Caring for local smiles since 1943']} phone={call} image={{ src: '/images/ppc/welcome-room-940.webp', srcset: '/images/ppc/welcome-room-640.webp 640w, /images/ppc/welcome-room-940.webp 940w', sizes: '(max-width: 900px) 100vw, 46vw', alt: 'The welcome room at Brockport Smiles on State Street', width: 940, height: 699 }} />
+
+  {show.results && <Results heading="Real Smiles From Brockport Smiles" cases={[{ file: 'veneers-1', treatment: 'veneers' }, { file: 'whitening-1', treatment: 'whitening' }, { file: 'veneers-3', treatment: 'veneers' }]} label="Call About Your Smile" phone={call} />}
+
+  {show.trialSmile && (
+    <section class="lp-trial" aria-labelledby="trial-heading">
+      <div class="container" data-reveal>
+        <div class="lp-trial-intro">
+          <h2 id="trial-heading">Try Your New Smile Before You Commit</h2>
+          <p>Worried that veneers will not look like you? With Trial Smile, you can preview your smile makeover first.</p>
+        </div>
+        <ol class="lp-step-list">
+          {trialSteps.map((step, index) => <li><span class="lp-step-number" aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+        <div class="lp-center">
+          <p class="lp-prompt"><strong>Free when booked with your exam and necessary X-rays.</strong></p>
+          <CallButton cta="trial-smile" label="Call To Ask About Trial Smile" {...call} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="lp-section lp-needs" aria-labelledby="veneers-heading">
+    <div class="container lp-split" data-reveal>
+      <div>
+        <h2 id="veneers-heading">Porcelain Veneers That Look Like Your Own Teeth</h2>
+        <p>Veneers are thin, custom-made porcelain shells bonded to the front of your teeth. They can change the color, shape, size or length of a tooth.</p>
+        <p>We make veneers in our own office using modern digital technology, with minimal preparation of your teeth. Composite veneers are another option for some smiles.</p>
+        <CallButton cta="veneers" label="Call About Veneers" {...call} />
+      </div>
+      <div class="lp-panel">
+        <h3>Veneers Can Help With</h3>
+        <ul class="lp-checks">
+          <li>Stains that whitening does not fix</li>
+          <li>Chips and worn edges</li>
+          <li>Small gaps</li>
+          <li>Teeth that look uneven, short or slightly crooked</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-cost" aria-labelledby="cost-heading">
+    <div class="container lp-cost-grid">
+      <div data-reveal="left">
+        <h2 id="cost-heading">How Much Do Veneers Cost?</h2>
+        <p>The cost of veneers depends on your smile and your goals:</p>
+        <ul class="lp-checks">
+          <li><strong>How many teeth</strong> you want to change</li>
+          <li><strong>The material:</strong> porcelain or composite</li>
+          <li><strong>Care needed first</strong>, such as treating decay</li>
+          <li><strong>Other treatments</strong> in your smile makeover, such as whitening</li>
+        </ul>
+        <p>Veneers are not your only choice. Bonding or whitening may cost less, and we will tell you if one of them could meet your goal.</p>
+      </div>
+      <aside class="lp-pay" aria-labelledby="pay-heading" data-reveal="right">
+        <h3 id="pay-heading">Ways To Pay</h3>
+        <ul class="lp-checks">
+          <li>Financing through CareCredit and Compassionate Finance</li>
+          <li>Payment plans</li>
+          <li>In-house savings plan if you do not have dental insurance</li>
+        </ul>
+        <p class="lp-fine">Financing is subject to approval. Dental insurance often does not cover treatment done only for looks. Brockport Smiles does not participate with Medicaid.</p>
+        <CallButton cta="cost" label="Call About Veneer Costs" {...call} />
+      </aside>
+    </div>
+  </section>
+
+  <Compare heading="Veneers, Bonding Or Whitening?" attributes={['Good For', 'What It Is', 'Changes Tooth Shape', 'Relative Cost']} options={[
+    { name: 'Porcelain Veneers', values: ['Changing color, shape and size together', 'Thin porcelain shell on the front of the tooth', 'Yes', 'Higher'] },
+    { name: 'Dental Bonding', values: ['Small chips and gaps', 'Tooth-colored resin shaped on the tooth', 'Yes', 'Lower'] },
+    { name: 'Crowns', values: ['Teeth that are weak or badly damaged', 'A cap that covers the whole tooth', 'Yes', 'Higher'] },
+    { name: 'Professional Whitening', values: ['Stained or yellowed teeth', 'A treatment that lightens natural teeth', 'No', 'Lowest'] },
+  ]} prompt="We look at your face, your teeth, your goals and your budget, then plan it with you." label="Not Sure? Call And Ask" phone={call}>
+    <div class="lp-callout lp-callout-block">
+      <h3>Smile Makeovers</h3>
+      <p>A smile makeover combines two or more treatments into one plan. It might be whitening and bonding, or veneers with straighter teeth.</p>
+    </div>
+  </Compare>
+
+  <section class="lp-section lp-doctors" aria-labelledby="doctors-heading">
+    <div class="container">
+      <h2 id="doctors-heading" data-reveal>Meet Your Cosmetic Dentist In Brockport</h2>
+      <div class="lp-doctor-grid lp-doctor-lead">
+        <article data-reveal="left">
+          <img src="/images/ppc/dr-thaney.webp" alt="Dr. Maxwell Thaney" width="480" height="600" loading="lazy" decoding="async" />
+          <h3>Maxwell Thaney, DDS</h3>
+          <p>Dr. Thaney has practiced in the Rochester area since 2004 and has training in smile design and cosmetic dentistry. He earned his DDS at Case Western Reserve and takes continuing education courses year-round.</p>
+        </article>
+        <article data-reveal="right">
+          <img src="/images/ppc/dr-barber.webp" alt="Dr. Lindsey Barber" width="480" height="600" loading="lazy" decoding="async" />
+          <h3>Lindsey Barber, DDS</h3>
+          <p>Dr. Barber attended the Stony Brook University School of Dental Medicine and is a member of the American Dental Association.</p>
+        </article>
+      </div>
+      <p class="lp-nervous" data-reveal><strong>Nervous about the dentist?</strong> We offer nitrous oxide and oral sedation, and we will not judge you.</p>
+    </div>
+  </section>
+
+  {show.reviews && <Reviews order={['Katt', 'Janine C.', 'Andrea R.', 'Shelley M.']} note="Reviews reflect individual experiences with our practice and are not specific to cosmetic treatment. Results vary." phone={call} />}
+
+  <section class="lp-section lp-steps" aria-labelledby="steps-heading">
+    <div class="container" data-reveal>
+      <h2 id="steps-heading">Your First Visit, Step By Step</h2>
+      <ol class="lp-step-list">
+        {visitSteps.map((step, index) => <li><span class="lp-step-number" aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+      </ol>
+      <div class="lp-center"><CallButton cta="visit" label="Call To Book Your Visit" {...call} /></div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-faq">
+    <div class="container"><Faq items={faqs} heading="Veneer And Cosmetic Dentistry Questions" /></div>
+  </section>
+
+  <Final heading="Ready To See Your New Smile?" text={show.trialSmile ? 'Ask about a free Trial Smile with your exam and necessary X-rays.' : 'Call Brockport Smiles to talk about your smile.'} phone={call} image={{ src: '/images/ppc/front-desk.webp', alt: 'The front desk team at Brockport Smiles', width: 720, height: 900 }} />
+</Landing>

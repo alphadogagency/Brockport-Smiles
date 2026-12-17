@@ -1,0 +1,192 @@
+---
+// Google Ads landing page for the full arch and implant restorative ad group. Copy comes from the campaign brief (December 17, 2026).
+// ON HOLD: built for review only. Who places the implants is being confirmed before this page is used (Kyle, December 16, 2026).
+import Landing from '../../layouts/Landing.astro';
+import Faq from '../../components/Faq.astro';
+import CallButton from '../../components/landing/CallButton.astro';
+import Hero from '../../components/landing/Hero.astro';
+import Results from '../../components/landing/Results.astro';
+import Video from '../../components/landing/Video.astro';
+import Compare from '../../components/landing/Compare.astro';
+import Reviews from '../../components/landing/Reviews.astro';
+import Final from '../../components/landing/Final.astro';
+import { phones } from '../../data/landing';
+
+const call = phones.fullArch;
+
+// Sections the practice still has to confirm before the ads go live. Set to false to leave one out.
+const show = { sameDay: true, results: true, video: true, reviews: true };
+
+const stages = [
+  { title: 'Free Consultation.', text: 'We examine your mouth and talk through your goals.' },
+  { title: 'Planning.', text: '3D records guide where each implant will go.' },
+  { title: 'Implant Day.', text: 'Any remaining teeth are removed, implants are placed and temporary teeth are fitted.' },
+  { title: 'Permanent Teeth.', text: 'Your final set is made and placed after healing.' },
+];
+
+const faqs: [string, string][] = [
+  ['How Much Does All-on-4 Cost?', 'It depends on whether you need one arch or two, the care needed first and the final teeth you choose. We will review your costs at a free consultation.'],
+  ['What Is The Difference Between All-on-4 And All-on-6?', 'The number of implants supporting the teeth: four or six. Your bone, bite and health help decide which is suitable.'],
+  ...(show.sameDay ? [['Can I Really Get Teeth In A Day?', 'With All-on-4, temporary teeth are placed the same day as the procedure. The permanent set comes after healing. Not everyone is suitable, so we confirm this at your exam.'] as [string, string]] : []),
+  ['I Have Worn Dentures For Years. Is It Too Late?', 'Not necessarily. People who wear full dentures may still be candidates. We check your jawbone first, and some people need extra care beforehand.'],
+  ['Does It Hurt?', 'Implant treatment is surgery, so expect some soreness afterward. We will explain how your comfort is managed and which sedation options suit you.'],
+  ['How Do I Look After Full-Arch Teeth?', 'Brush daily, clean around the implants as we show you, and keep your regular checkups.'],
+  ['Will Insurance Cover It?', 'Coverage varies, and many plans have limits. Call us and we will help check your benefits.'],
+];
+
+const posts = (count: number) => {
+  const first = count === 4 ? 58 : 46;
+  const gap = count === 4 ? 41.4 : 29.6;
+  return Array.from({ length: count }, (_, index) => Math.round(first + index * gap));
+};
+---
+<Landing slug="full-arch" large title="Full-Arch Dental Implants Brockport, NY | Brockport Smiles" description={`Replace a full row of teeth with All-on-4 or All-on-6 implants in Brockport, NY. Free consultation and financing available. Call ${call.display}.`} phone={call} footerNote="This page is general information and not dental advice. Implant treatment involves surgery, and results vary. A dentist will review risks and alternatives with you. All-on-4 is a registered trademark of Nobel Biocare." hero={{ src: '/images/ppc/implants-team-906.webp', srcset: '/images/ppc/implants-team-640.webp 640w, /images/ppc/implants-team-906.webp 906w', sizes: '(max-width: 900px) 100vw, 46vw' }}>
+  <Hero heading="Full-Arch Dental Implants In Brockport, NY" lead="Replace a full row of missing or failing teeth with teeth that stay in place. Find out if you are a candidate at a free consultation." under="Free consultation. No obligation. Mon 8am-5pm, Tue-Thu 7:30am-4:30pm." trust={['All-on-4 and All-on-6 options', 'Financing available', 'Sedation options and no judgment']} phone={call} image={{ src: '/images/ppc/implants-team-906.webp', srcset: '/images/ppc/implants-team-640.webp 640w, /images/ppc/implants-team-906.webp 906w', sizes: '(max-width: 900px) 100vw, 46vw', alt: 'The Brockport Smiles dental team', width: 906, height: 716 }} />
+
+  <section class="lp-section lp-needs" aria-labelledby="candidate-heading">
+    <div class="container lp-split" data-reveal>
+      <div>
+        <h2 id="candidate-heading">Are Full-Mouth Implants Right For You?</h2>
+        <p>The only way to know for sure is an exam. That is what the free consultation is for.</p>
+        <CallButton cta="candidate" label="Call To See If You Are A Candidate" {...call} />
+        <p class="lp-aside">Calling for a parent or spouse? We are happy to answer your questions too.</p>
+      </div>
+      <div class="lp-panel">
+        <h3>You May Be A Candidate If</h3>
+        <ul class="lp-checks">
+          <li>You wear full upper or lower dentures</li>
+          <li>Your dentures slip, rub or need adhesive</li>
+          <li>You are missing most of your teeth</li>
+          <li>You have been told your remaining teeth need to come out</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-cost" aria-labelledby="cost-heading">
+    <div class="container lp-cost-grid">
+      <div data-reveal="left">
+        <h2 id="cost-heading">How Much Do Full-Arch Implants Cost?</h2>
+        <p>Full-arch treatment is a major investment, and no honest office can quote it without an exam. Your cost depends on:</p>
+        <ul class="lp-checks">
+          <li><strong>One arch or two:</strong> upper teeth, lower teeth or both</li>
+          <li><strong>How many implants</strong> you need, such as four or six</li>
+          <li><strong>Care needed first</strong>, such as removing teeth or treating gum disease</li>
+          <li><strong>The type of final teeth</strong> you choose</li>
+        </ul>
+        <p>At your free consultation, we go over your options and costs <strong>before</strong> any treatment begins.</p>
+      </div>
+      <aside class="lp-pay" aria-labelledby="pay-heading" data-reveal="right">
+        <h3 id="pay-heading">Ways To Pay</h3>
+        <ul class="lp-checks">
+          <li>Financing through CareCredit and Compassionate Finance</li>
+          <li>Payment plans</li>
+          <li>In-house savings plan if you do not have dental insurance</li>
+          <li>A free check of your dental insurance benefits</li>
+        </ul>
+        <p class="lp-fine">Financing is subject to approval. Insurance coverage varies by plan. Brockport Smiles does not participate with Medicaid.</p>
+        <CallButton cta="cost" label="Call About Full-Arch Costs" {...call} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="lp-section lp-options" aria-labelledby="options-heading">
+    <div class="container" data-reveal>
+      <h2 id="options-heading">All-on-4® And All-on-6 Dental Implants</h2>
+      <p class="lp-intro">Full-mouth implants do not mean one implant for every tooth. A few carefully placed implants can support a whole row.</p>
+      <div class="lp-duo">
+        {[{ id: 'all-on-4', count: 4, title: 'All-on-4®', text: 'Four implants support a full set of upper or lower teeth. The teeth are fixed in place, with no adhesive and no taking them out at night.' }, { id: 'all-on-6', count: 6, title: 'All-on-6', text: 'Six implants support a full set of upper or lower teeth. The extra implants spread the support across more points. Your dentist will explain whether four or six suits your jaw.' }].map(option => (
+          <article class="lp-option lp-option-stack" id={option.id}>
+            <div class="lp-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label={`Drawing of a full row of teeth supported by ${option.count === 4 ? 'four' : 'six'} implants`}>
+                {[0, 1, 2, 3, 4, 5].map(i => <rect class="plain" x={42 + i * 26.5} y="30" width="23" height="36" rx="9" />)}
+                <rect class="fill" x="32" y="60" width="176" height="24" rx="12" />
+                <path class="gum" d="M18 98c34-8 68-8 102 0s68 8 102 0" />
+                {posts(option.count).map(x => <><path class="plain" d={`M${x - 7} 84h14l-2 82c0 5-2 7-5 7s-5-2-5-7Z`} /><path d={`M${x - 6} 114h12M${x - 5} 130h10M${x - 5} 146h10`} /></>)}
+              </svg>
+            </div>
+            <div class="lp-option-copy">
+              <h3>{option.title}</h3>
+              <p>{option.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="lp-center"><CallButton cta="options" label="Ask Which Option Fits You" {...call} /></div>
+    </div>
+  </section>
+
+  {show.sameDay && (
+    <section class="lp-section lp-light" aria-labelledby="same-day-heading">
+      <div class="container" data-reveal>
+        <h2 id="same-day-heading">Will I Have To Go Without Teeth?</h2>
+        <div class="lp-two-text">
+          <p>This is one of the most common worries. With All-on-4 treatment, temporary teeth are placed the same day as the procedure. Your permanent set follows once the implants have bonded with the bone, typically within a few months.</p>
+          <p>You may have seen this advertised as "teeth in a day". The first set is temporary. We will explain each stage and whether same-day teeth are right for you.</p>
+        </div>
+        <ol class="lp-step-list lp-step-four">
+          {stages.map((stage, index) => <li><span class="lp-step-number" aria-hidden="true">{index + 1}</span><h3>{stage.title}</h3><p>{stage.text}</p></li>)}
+        </ol>
+        <div class="lp-center"><CallButton cta="same-day" {...call} /></div>
+      </div>
+    </section>
+  )}
+
+  <Compare heading="Full-Arch Implants Vs. Dentures" attributes={['Held In By', 'Comes Out For Cleaning', 'Covers The Roof Of The Mouth', 'Surgery Needed', 'Upfront Cost']} options={[
+    { name: 'Traditional Dentures', values: ['Fit, suction or adhesive', 'Yes', 'Usually, for upper dentures', 'Not for the denture itself', 'Usually lowest'] },
+    { name: 'Snap-In Implant Dentures', values: ['Implants', 'Yes', 'Sometimes', 'Yes', 'Usually in between'] },
+    { name: 'Fixed Full-Arch Implants', values: ['Implants', 'No', 'Usually not', 'Yes', 'Usually highest'] },
+  ]} prompt="Fixed teeth are not the right choice for everyone. We will explain the pros and cons of each." label="Call To Compare Your Options" phone={call} />
+
+  <section class="lp-section lp-needs" id="restoration" aria-labelledby="restoration-heading">
+    <div class="container lp-split" data-reveal>
+      <div>
+        <h2 id="restoration-heading">Implant Crowns, Bridges And Full-Mouth Restoration</h2>
+        <p>Not everyone needs a full arch. An implant restoration is the part you see and chew with, and it is matched to what is missing.</p>
+        <p><strong>Full-mouth reconstruction</strong> combines treatments, such as implants and crowns, when many teeth are damaged or missing. We will help you decide what to fix, in what order, and how to budget for it.</p>
+        <CallButton cta="restoration" label="Call About Restoring Your Smile" {...call} />
+      </div>
+      <div class="lp-panel">
+        <h3>Matched To What Is Missing</h3>
+        <ul class="lp-checks">
+          <li><strong>Implant crown:</strong> replaces one tooth</li>
+          <li><strong>Implant bridge:</strong> replaces several teeth in a row</li>
+          <li><strong>Full arch:</strong> replaces all the upper or lower teeth</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {show.results && <Results heading="Real Implant Results From Brockport Smiles" cases={[{ file: 'implants-9', treatment: 'full-arch implant treatment' }, { file: 'implants-3', treatment: 'full-arch implant treatment' }, { file: 'implants-2', treatment: 'full-arch implant treatment' }]} phone={call} />}
+
+  {show.video && <Video heading="Dr. Thaney Explains Dental Implants" video="NOMPwSjRgrQ" phone={call} />}
+
+  <section class="lp-section lp-doctors" aria-labelledby="doctors-heading">
+    <div class="container">
+      <div class="lp-doctor-intro" data-reveal>
+        <h2 id="doctors-heading">You Will Not Be Judged Here</h2>
+        <p>If it has been years since you saw a dentist, you are not alone. We will listen first and go at your pace. We offer nitrous oxide and oral sedation to help you relax.</p>
+      </div>
+      <div class="lp-doctor-grid">
+        <article data-reveal="left">
+          <img src="/images/ppc/dr-thaney.webp" alt="Dr. Maxwell Thaney" width="480" height="600" loading="lazy" decoding="async" />
+          <h3>Maxwell Thaney, DDS</h3>
+          <p>Dr. Thaney has practiced in the Rochester area since 2004. He earned his DDS at Case Western Reserve and takes continuing education courses year-round.</p>
+        </article>
+        <article data-reveal="right">
+          <img src="/images/ppc/dr-barber.webp" alt="Dr. Lindsey Barber" width="480" height="600" loading="lazy" decoding="async" />
+          <h3>Lindsey Barber, DDS</h3>
+          <p>Dr. Barber attended the Stony Brook University School of Dental Medicine and is a member of the American Dental Association.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {show.reviews && <Reviews order={['Katt', 'Andrea R.', 'Janine C.', 'Shelley M.']} note="Reviews reflect individual experiences with our practice and are not specific to implant treatment. Results vary." phone={call} />}
+
+  <section class="lp-section lp-faq">
+    <div class="container"><Faq items={faqs} heading="Full-Arch Implant Questions" /></div>
+  </section>
+
+  <Final heading="Take The First Step" text="One call. One free consultation. No obligation." phone={call} image={{ src: '/images/ppc/front-desk.webp', alt: 'The front desk team at Brockport Smiles', width: 720, height: 900 }} />
+</Landing>

@@ -1,0 +1,25 @@
+---
+// Comparison table: one row per option, so each option becomes its own card on phones.
+import CallButton from './CallButton.astro';
+import type { Phone } from '../../data/landing';
+interface Props { heading: string; attributes: string[]; options: { name: string; values: string[] }[]; prompt: string; label: string; phone: Phone }
+const { heading, attributes, options, prompt, label, phone } = Astro.props;
+---
+<section class="lp-section lp-compare" aria-labelledby="compare-heading">
+  <div class="container" data-reveal>
+    <h2 id="compare-heading">{heading}</h2>
+    <table class="lp-table">
+      <thead><tr><th scope="col">Option</th>{attributes.map(attribute => <th scope="col">{attribute}</th>)}</tr></thead>
+      <tbody>
+        {options.map(option => (
+          <tr><th scope="row">{option.name}</th>{option.values.map((value, index) => <td data-label={attributes[index]}>{value}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+    <slot />
+    <div class="lp-center">
+      <p class="lp-prompt">{prompt}</p>
+      <CallButton cta="comparison" label={label} {...phone} />
+    </div>
+  </div>
+</section>

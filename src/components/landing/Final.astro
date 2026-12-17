@@ -1,0 +1,17 @@
+---
+import Icon from '../Icon.astro';
+import { HOURS_LINE, ADDRESS_LINE, type Phone } from '../../data/landing';
+interface Props { heading: string; text: string; phone: Phone; image: { src: string; alt: string; width: number; height: number } }
+const { heading, text, phone, image } = Astro.props;
+---
+<section class="lp-final" aria-labelledby="final-heading">
+  <div class="container lp-final-grid" data-reveal>
+    <div>
+      <h2 id="final-heading">{heading}</h2>
+      <p>{text}</p>
+      <a class="button lp-call lp-call-large" href={phone.tel} data-cta="final" aria-label={`Call ${phone.display}`}><Icon name="phone" /><span>{phone.display}</span></a>
+      <p class="lp-final-details">{HOURS_LINE}<br />{ADDRESS_LINE}</p>
+    </div>
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  </div>
+</section>

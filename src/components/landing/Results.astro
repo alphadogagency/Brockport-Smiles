@@ -1,0 +1,26 @@
+---
+// Real before and after pairs from the practice's own gallery, side by side with clear labels.
+import CallButton from './CallButton.astro';
+import type { Phone } from '../../data/landing';
+interface Props { heading: string; cases: { file: string; treatment: string }[]; label?: string; phone: Phone }
+const { heading, cases, label, phone } = Astro.props;
+const base = '/custom/images/before-after/';
+---
+<section class="lp-section lp-results" aria-labelledby="results-heading">
+  <div class="container" data-reveal>
+    <h2 id="results-heading">{heading}</h2>
+    <ul class="lp-result-list">
+      {cases.map(item => {
+        const [kind, number] = item.file.split('-');
+        return (
+          <li>
+            <figure><img src={`${base}${kind}b${number}.jpg`} alt={`Teeth before ${item.treatment}`} width="1000" height="569" loading="lazy" decoding="async" /><figcaption>Before</figcaption></figure>
+            <figure><img src={`${base}${kind}a${number}.jpg`} alt={`Teeth after ${item.treatment}`} width="1000" height="569" loading="lazy" decoding="async" /><figcaption>After</figcaption></figure>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="lp-fine lp-center-text">Actual patients of Brockport Smiles. Results vary.</p>
+    <div class="lp-center"><CallButton cta="results" label={label} {...phone} /></div>
+  </div>
+</section>

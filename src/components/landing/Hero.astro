@@ -1,0 +1,28 @@
+---
+import CallButton from './CallButton.astro';
+import type { Phone } from '../../data/landing';
+interface Props {
+  heading: string; lead: string; under: string; trust: string[]; phone: Phone; portrait?: boolean;
+  image: { src: string; srcset?: string; sizes?: string; alt: string; width: number; height: number };
+}
+const { heading, lead, under, trust, phone, image, portrait = false } = Astro.props;
+---
+<section class="lp-hero">
+  <div class="container lp-hero-grid">
+    <div class="lp-hero-copy">
+      <p class="lp-eyebrow">Brockport Smiles | Brockport, NY</p>
+      <h1>{heading}</h1>
+      <p class="lp-lead">{lead}</p>
+      <div class="lp-hero-cta" id="hero-cta">
+        <CallButton cta="hero" {...phone} />
+        <p class="lp-under">{under}</p>
+      </div>
+    </div>
+    <figure class:list={['lp-hero-photo', { 'lp-hero-portrait': portrait }]}>
+      <img src={image.src} srcset={image.srcset} sizes={image.sizes} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+    </figure>
+    <ul class="lp-trust">
+      {trust.map(point => <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.4 2.7 2.7L16 9.6" /></svg>{point}</li>)}
+    </ul>
+  </div>
+</section>

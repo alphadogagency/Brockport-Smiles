@@ -1,0 +1,148 @@
+---
+// Google Ads landing page for the Invisalign ad group. Copy comes from the campaign brief (December 17, 2026).
+import Landing from '../../layouts/Landing.astro';
+import Faq from '../../components/Faq.astro';
+import CallButton from '../../components/landing/CallButton.astro';
+import Hero from '../../components/landing/Hero.astro';
+import Results from '../../components/landing/Results.astro';
+import Video from '../../components/landing/Video.astro';
+import Compare from '../../components/landing/Compare.astro';
+import Reviews from '../../components/landing/Reviews.astro';
+import Final from '../../components/landing/Final.astro';
+import { phones } from '../../data/landing';
+
+const call = phones.invisalign;
+
+// Sections the practice still has to confirm before the ads go live. Set to false to leave one out.
+const show = { results: true, video: true, reviews: true };
+
+const problems = [
+  { title: 'Crooked Or Crowded Teeth', text: 'Teeth that overlap or twist', icon: 'crowded' },
+  { title: 'Gaps', text: 'Spaces between teeth', icon: 'gaps' },
+  { title: 'Overbite', text: 'Top teeth that cover too much of the bottom teeth', icon: 'overbite' },
+  { title: 'Underbite', text: 'Bottom teeth that sit in front of the top teeth', icon: 'underbite' },
+  { title: 'Crossbite', text: 'Some top teeth that sit inside the bottom teeth', icon: 'crossbite' },
+];
+
+const steps = [
+  { title: 'Free Consultation.', text: 'We look at your teeth and talk about what you want to change.' },
+  { title: 'Your Digital Plan.', text: 'We map out how your teeth will move. You approve the plan before anything is made.' },
+  { title: 'Wear Your Aligners.', text: 'Wear them 20 to 22 hours a day and change to a new set every one to two weeks.' },
+  { title: 'Keep Your New Smile.', text: 'Wear a retainer afterward so your teeth stay in place.' },
+];
+
+const faqs: [string, string][] = [
+  ['How Much Is Invisalign?', 'It is comparable to the cost of traditional braces and depends on your case. We will give you your cost at a free consultation and go over payment plans.'],
+  ['Does Insurance Cover Invisalign?', 'Some dental plans help pay for it, and FSA funds can often be used. Call and we will help check your benefits.'],
+  ['How Long Does Invisalign Take?', 'It depends on how much your teeth need to move. You will get a time estimate with your plan.'],
+  ['Am I Too Old For Invisalign?', 'Healthy teeth and gums matter more than age. Many adults straighten their teeth.'],
+  ['Does It Hurt?', 'You may feel pressure for the first few days of each new set. That is normal.'],
+  ['Will It Affect How I Talk?', 'Some people have a slight lisp for a couple of days while they get used to the aligners.'],
+  ['Can I Eat With Them In?', 'No. Take them out for meals, snacks and any drink other than water. Brush before you put them back in.'],
+  ['Will My Teeth Move Back?', 'They can. Wearing a retainer after treatment helps keep them in place.'],
+];
+---
+<Landing slug="invisalign" title="Invisalign in Brockport, NY | Free Consult | Brockport Smiles" description={`Straighten your teeth with Invisalign clear aligners in Brockport, NY. Free consultation, payment plans and financing. Call ${call.display}.`} phone={call} footerNote="This page is general information and not dental advice. Results vary. A dentist will review risks and alternatives with you. Invisalign is a registered trademark of Align Technology, Inc." hero={{ src: '/images/ppc/dr-thaney-hero.webp' }}>
+  <Hero heading="Invisalign® In Brockport, NY" lead="Straighten your teeth with clear aligners instead of metal braces. Start with a free consultation to see if Invisalign is right for you and what it would cost." under="Free Invisalign consultation. Mon 8am-5pm, Tue-Thu 7:30am-4:30pm." trust={['Free consultation', 'Payment plans and financing', 'Local, in-person care with Dr. Thaney']} phone={call} portrait image={{ src: '/images/ppc/dr-thaney-hero.webp', alt: 'Dr. Maxwell Thaney of Brockport Smiles', width: 720, height: 900 }} />
+
+  <section class="lp-section lp-needs" aria-labelledby="fit-heading">
+    <div class="container" data-reveal>
+      <h2 id="fit-heading">Can Invisalign Fix My Teeth?</h2>
+      <p class="lp-intro">Invisalign can treat many common problems, including:</p>
+      <ul class="lp-problem-list">
+        {problems.map(problem => (
+          <li>
+            <svg viewBox="0 0 120 76" aria-hidden="true">
+              {problem.icon === 'crowded' && <><rect class="plain" x="14" y="16" width="22" height="42" rx="9" /><rect class="plain" x="60" y="16" width="22" height="42" rx="9" /><rect class="plain" x="84" y="16" width="22" height="42" rx="9" /><rect class="fill" x="38" y="14" width="22" height="42" rx="9" transform="rotate(14 49 35)" /></>}
+              {problem.icon === 'gaps' && <><rect class="plain" x="8" y="16" width="22" height="42" rx="9" /><rect class="plain" x="32" y="16" width="22" height="42" rx="9" /><rect class="plain" x="68" y="16" width="22" height="42" rx="9" /><rect class="plain" x="92" y="16" width="22" height="42" rx="9" /><path class="mark" d="M57 30v14M65 30v14" /></>}
+              {problem.icon === 'overbite' && <><rect class="plain" x="26" y="40" width="20" height="28" rx="8" /><rect class="plain" x="50" y="40" width="20" height="28" rx="8" /><rect class="plain" x="74" y="40" width="20" height="28" rx="8" /><rect class="fill" x="20" y="8" width="24" height="46" rx="9" /><rect class="fill" x="48" y="8" width="24" height="46" rx="9" /><rect class="fill" x="76" y="8" width="24" height="46" rx="9" /></>}
+              {problem.icon === 'underbite' && <><rect class="plain" x="26" y="8" width="20" height="28" rx="8" /><rect class="plain" x="50" y="8" width="20" height="28" rx="8" /><rect class="plain" x="74" y="8" width="20" height="28" rx="8" /><rect class="fill" x="20" y="22" width="24" height="46" rx="9" /><rect class="fill" x="48" y="22" width="24" height="46" rx="9" /><rect class="fill" x="76" y="22" width="24" height="46" rx="9" /></>}
+              {problem.icon === 'crossbite' && <><rect class="plain" x="20" y="8" width="24" height="30" rx="9" /><rect class="plain" x="48" y="8" width="24" height="30" rx="9" /><rect class="plain" x="20" y="40" width="24" height="28" rx="9" /><rect class="plain" x="48" y="40" width="24" height="28" rx="9" /><rect class="fill" x="76" y="34" width="24" height="34" rx="9" /><rect class="plain" x="70" y="8" width="20" height="30" rx="8" /></>}
+            </svg>
+            <h3>{problem.title}</h3>
+            <p>{problem.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="lp-callout"><strong>Had braces years ago?</strong> Teeth often shift over time. Invisalign can be a good way to straighten them again.</p>
+      <div class="lp-center">
+        <p class="lp-prompt">Some complex cases need a different treatment. We will tell you honestly at your free consultation.</p>
+        <CallButton cta="fit" label="Call To See If It Is Right For You" {...call} />
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-cost" aria-labelledby="cost-heading">
+    <div class="container lp-cost-grid">
+      <div data-reveal="left">
+        <h2 id="cost-heading">How Much Does Invisalign Cost?</h2>
+        <p>The cost of Invisalign is comparable to traditional braces. Your price depends on how much your teeth need to move and how long treatment will take.</p>
+        <p class="lp-emphasis">You will know your cost <strong>before</strong> you start.</p>
+      </div>
+      <aside class="lp-pay" aria-labelledby="pay-heading" data-reveal="right">
+        <h3 id="pay-heading">Ways To Pay</h3>
+        <ul class="lp-checks">
+          <li>Flexible payment plans</li>
+          <li>Financing through CareCredit and Compassionate Finance</li>
+          <li>Some dental insurance plans and FSA accounts can help</li>
+          <li>A free check of your dental insurance benefits</li>
+        </ul>
+        <p class="lp-fine">Financing is subject to approval. Insurance coverage varies by plan. Brockport Smiles does not participate with Medicaid.</p>
+        <CallButton cta="cost" label="Call About Invisalign Costs" {...call} />
+      </aside>
+    </div>
+  </section>
+
+  {show.results && <Results heading="Real Invisalign Results From Brockport Smiles" cases={[{ file: 'invisalign-3', treatment: 'Invisalign treatment' }, { file: 'invisalign-5', treatment: 'Invisalign treatment' }, { file: 'invisalign-6', treatment: 'Invisalign treatment' }]} phone={call} />}
+
+  <section class="lp-section lp-steps" aria-labelledby="steps-heading">
+    <div class="container" data-reveal>
+      <h2 id="steps-heading">How Invisalign Works</h2>
+      <ol class="lp-step-list lp-step-four">
+        {steps.map((step, index) => <li><span class="lp-step-number" aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+      </ol>
+      <div class="lp-center"><CallButton cta="steps" label="Call To Book Your Free Consultation" {...call} /></div>
+    </div>
+  </section>
+
+  {show.video && <Video heading="Invisalign Explained By Brockport Smiles" video="d-f2GJiTBHA" phone={call} />}
+
+  <Compare heading="Invisalign Vs. Braces" attributes={['How It Looks', 'Comes Out To Eat And Brush', 'Food Limits', 'In-Person Exam By A Local Dentist', 'Depends On You Wearing It']} options={[
+    { name: 'Invisalign', values: ['Clear and hard to notice', 'Yes', 'None while the aligners are out', 'Yes, with us', 'Yes, 20 to 22 hours a day'] },
+    { name: 'Metal Braces', values: ['Visible brackets and wires', 'No', 'Avoid hard and sticky foods', 'Yes', 'No'] },
+    { name: 'Mail-Order Aligners', values: ['Clear', 'Yes', 'None while the aligners are out', 'Often limited or none', 'Yes'] },
+  ]} prompt="Braces are still the better choice for some people. Ask us and we will give you a straight answer." label="Call To Compare Your Options" phone={call} />
+
+  <section class="lp-section lp-doctors" aria-labelledby="doctor-heading">
+    <div class="container lp-doctor-solo" data-reveal>
+      <img src="/images/ppc/dr-thaney.webp" alt="Dr. Maxwell Thaney" width="480" height="600" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="doctor-heading">Your Invisalign Dentist In Brockport</h2>
+        <h3>Maxwell Thaney, DDS</h3>
+        <p>Dr. Thaney provides Invisalign treatment at Brockport Smiles and has practiced in the Rochester area since 2004. He earned his DDS at Case Western Reserve and takes continuing education courses year-round.</p>
+      </div>
+    </div>
+  </section>
+
+  {show.reviews && <Reviews order={['Katt', 'Andrea R.', 'Janine C.', 'Shelley M.']} note="Reviews reflect individual experiences. Google reviews are about our practice and are not specific to Invisalign. Results vary." phone={call} lead={{ text: 'Three years ago I was lucky enough to marry my best friend, and thanks to Dr. Thaney and his amazing team at Brockport Smiles, I was able to do so with a beaming, straight, and glowing smile!', name: 'Brockport Smiles Invisalign patient', note: 'This patient also had teeth whitening.' }} />}
+
+  <section class="lp-section lp-light" aria-labelledby="call-heading">
+    <div class="container lp-narrow-block" data-reveal>
+      <h2 id="call-heading">One Quick Call Gets You Started</h2>
+      <p>Tell us you are interested in Invisalign. We will:</p>
+      <ul class="lp-checks">
+        <li>Answer your first questions</li>
+        <li>Find a time for your free consultation</li>
+        <li>Offer to check your insurance benefits</li>
+      </ul>
+      <p>There is no obligation to start treatment.</p>
+      <CallButton cta="call" {...call} />
+    </div>
+  </section>
+
+  <section class="lp-section lp-faq">
+    <div class="container"><Faq items={faqs} heading="Invisalign Questions" /></div>
+  </section>
+
+  <Final heading="Ready For A Straighter Smile?" text="Call to book your free Invisalign consultation." phone={call} image={{ src: '/images/ppc/implants-team-906.webp', alt: 'The Brockport Smiles dental team', width: 906, height: 716 }} />
+</Landing>

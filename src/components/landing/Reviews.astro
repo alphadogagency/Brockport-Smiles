@@ -1,0 +1,24 @@
+---
+import CallButton from './CallButton.astro';
+import { googleReviews, type Phone } from '../../data/landing';
+interface Props { order: string[]; note: string; phone: Phone; lead?: { text: string; name: string; note: string } }
+const { order, note, phone, lead } = Astro.props;
+---
+<section class="lp-section lp-reviews" aria-labelledby="reviews-heading">
+  <div class="container" data-reveal>
+    <h2 id="reviews-heading">What Our Patients Say</h2>
+    {lead && (
+      <figure class="lp-review-lead">
+        <blockquote><p>"{lead.text}"</p></blockquote>
+        <figcaption><strong>{lead.name}</strong><span>{lead.note}</span></figcaption>
+      </figure>
+    )}
+    <ul class="lp-review-list">
+      {order.map(name => (
+        <li><blockquote><p>"{googleReviews[name]}"</p></blockquote><p class="lp-review-name"><strong>{name}</strong>, Google review</p></li>
+      ))}
+    </ul>
+    <p class="lp-fine lp-center-text">{note}</p>
+    <div class="lp-center"><CallButton cta="reviews" {...phone} /></div>
+  </div>
+</section>

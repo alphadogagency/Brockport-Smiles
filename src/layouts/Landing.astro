@@ -1,0 +1,153 @@
+---
+// Shell for Google Ads landing pages (/ppc/*). Phone calls are the only goal:
+// one tracked number per page, no site navigation, no forms. Kept out of search and the sitemap.
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import '../styles/pages.css';
+import '../styles/landing.css';
+import Icon from '../components/Icon.astro';
+import TagManager from '../components/TagManager.astro';
+import { SITE } from '../data/site';
+import { HOURS_LINE, ADDRESS_LINE, type Phone } from '../data/landing';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  phone: Phone;
+  footerNote: string;
+  large?: boolean;
+  hero: { src: string; srcset?: string; sizes?: string };
+}
+const { slug, title, description, phone, footerNote, large = false, hero } = Astro.props;
+const canonical = `${SITE}/ppc/${slug}/`;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Dentist', name: 'Brockport Smiles', url: canonical,
+  telephone: phone.tel.replace('tel:+1', '+1-').replace(/(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'),
+  address: { '@type': 'PostalAddress', streetAddress: '133 State Street', addressLocality: 'Brockport', addressRegion: 'NY', postalCode: '14420', addressCountry: 'US' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '08:00', closes: '17:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['https://schema.org/Tuesday', 'https://schema.org/Wednesday', 'https://schema.org/Thursday'], opens: '07:30', closes: '16:30' },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#f8f8f2" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <TagManager />
+    <noscript><style>.lp-callbar { transform: none !important; visibility: visible !important; }</style></noscript>
+  </head>
+  <body class:list={['lp', { 'lp-large': large }]}>
+    <a class="skip-link" href="#main">Skip To Content</a>
+
+    <header class="lp-header">
+      <div class="lp-header-inner">
+        <img class="lp-logo" src="/images/ppc/logo.webp" alt="Brockport Smiles" width="360" height="138" />
+        <div class="lp-header-call">
+          <span>New Patients Call</span>
+          <a class="button lp-call lp-call-header" href={phone.tel} data-cta="header" aria-label={`Call ${phone.display}`}><Icon name="phone" /><span class="lp-wide">Call {phone.display}</span><span class="lp-narrow">Call Now</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="lp-footer">
+      <div class="container">
+        <img class="lp-logo" src="/images/ppc/logo.webp" alt="Brockport Smiles" width="360" height="138" loading="lazy" />
+        <p><strong>Brockport Smiles</strong><br />{ADDRESS_LINE}<br />{phone.display}<br />{HOURS_LINE}</p>
+        <p class="lp-fine">{footerNote}</p>
+        <p class="lp-footer-links"><a href="/privacy/">Privacy Policy</a><a href="/accessibility/">Accessibility Policy</a><button id="privacy-settings" hidden>Cookie Preferences</button><span>© {new Date().getFullYear()} Brockport Smiles</span></p>
+      </div>
+    </footer>
+
+    <a class="lp-callbar" href={phone.tel} data-cta="sticky-mobile"><Icon name="phone" /><span>Call {phone.display}</span></a>
+
+    <aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden>
+      <h2 id="cookie-heading">Your Privacy, Your Choice.</h2>
+      <p>Choose whether to allow optional cookies, such as ad measurement and embedded video. <a href="/privacy/">Privacy Policy</a></p>
+      <div><button class="cookie-button" data-consent="rejected">Reject Optional</button><button class="cookie-button cookie-accept" data-consent="accepted">Accept Optional</button></div>
+    </aside>
+
+    <script>
+      // One event per call button click, read by Tag Manager.
+      type Layer = { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+      const layer = window as unknown as Layer;
+      document.addEventListener('click', event => {
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="tel:"]') : null;
+        if (!link) return;
+        layer.dataLayer = layer.dataLayer || [];
+        layer.dataLayer.push({ event: 'click_to_call', cta_location: link.dataset.cta || 'unknown' });
+      });
+
+      // Sticky mobile call bar: appears once the first call button has scrolled out of view.
+      const bar = document.querySelector<HTMLElement>('.lp-callbar');
+      const heroCta = document.querySelector<HTMLElement>('#hero-cta .lp-call');
+      if (bar && heroCta && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          const on = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          bar.classList.toggle('is-visible', on);
+          document.body.classList.toggle('callbar-on', on);
+        }).observe(heroCta);
+      } else if (bar) { bar.classList.add('is-visible'); document.body.classList.add('callbar-on'); }
+
+      // Cookie choice: same saved preference as the rest of the site.
+      const notice = document.querySelector<HTMLElement>('#cookie-notice');
+      const preferences = document.querySelector<HTMLButtonElement>('#privacy-settings');
+      const consentKey = 'brockport-smiles-cookie-preference-v1';
+      let saved = '';
+      try { saved = localStorage.getItem(consentKey) || ''; } catch { /* Private browsing can block storage; controls still work. */ }
+      if (notice && preferences) {
+        preferences.hidden = false;
+        notice.hidden = ['accepted', 'rejected'].includes(saved);
+        preferences.addEventListener('click', () => { notice.hidden = false; notice.querySelector<HTMLButtonElement>('button')?.focus(); });
+        notice.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(button => button.addEventListener('click', () => {
+          const choice = button.dataset.consent!;
+          try { localStorage.setItem(consentKey, choice); } catch { /* The in-session choice still closes the notice. */ }
+          const state = choice === 'accepted' ? 'granted' : 'denied';
+          layer.gtag?.('consent', 'update', { ad_storage: state, ad_user_data: state, analytics_storage: state });
+          notice.hidden = true;
+        }));
+      }
+
+      // Video: only a thumbnail loads at first. The player is added when the visitor presses play.
+      document.querySelectorAll<HTMLElement>('.embed-video').forEach(box => box.querySelector<HTMLButtonElement>('.embed-load')?.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?rel=0&autoplay=1&cc_load_policy=1`;
+        frame.title = box.dataset.title || 'Brockport Smiles Video';
+        frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.querySelector('.embed-facade')?.remove();
+        box.prepend(frame);
+        frame.focus();
+      }));
+
+      // Sections fade in as they come into view. Skipped for reduced motion.
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const groups = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        const reveal = (element: HTMLElement) => { element.classList.remove('reveal-pending'); observer.unobserve(element); };
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) reveal(entry.target as HTMLElement); }), { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+        groups.forEach(group => { if (group.getBoundingClientRect().top > innerHeight + 20) { group.classList.add('reveal-pending'); observer.observe(group); } });
+        document.addEventListener('focusin', event => { if (event.target instanceof Element) { const group = event.target.closest<HTMLElement>('[data-reveal]'); if (group) reveal(group); } });
+        // Jump links land on a section that may still be hidden: show it straight away.
+        window.addEventListener('hashchange', () => { const target = document.getElementById(location.hash.slice(1)); if (target?.matches('[data-reveal]')) reveal(target); });
+        window.addEventListener('beforeprint', () => groups.forEach(reveal));
+      }
+    </script>
+  </body>
+</html>

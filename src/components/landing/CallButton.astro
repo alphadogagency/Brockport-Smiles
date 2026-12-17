@@ -1,6 +1,6 @@
 ---
 // Ad landing pages: every button dials the tracked campaign number and carries a unique data-cta for call tracking.
-import Icon from './Icon.astro';
+import Icon from '../Icon.astro';
 interface Props { cta: string; label?: string; large?: boolean; tel: string; display: string }
 const { cta, tel, display, label = `Call ${display}`, large = false } = Astro.props;
 const showsNumber = label.includes(display);
