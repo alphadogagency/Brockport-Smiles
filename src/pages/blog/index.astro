@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import PostCard from '../../components/PostCard.astro';
 import YearNav from '../../components/YearNav.astro';
 import { pages, posts, formatDate } from '../../lib/content';
+import { altText } from '../../data/alt-text';
 import { SITE } from '../../data/site';
 const page = pages['/blog/'];
 const [latest, ...rest] = posts;
@@ -12,7 +13,7 @@ const blog = { '@context': 'https://schema.org', '@type': 'Blog', name: 'Brockpo
 ---
 <Page title={page.title} description={page.description} path="/blog/" heading={page.h1} layout="wide" photo={false} schema={[blog]} crumbs={[]}>
   <article class="post-feature">
-    {latest.image && <a href={latest.path} tabindex="-1" aria-hidden="true"><img src={latest.image} alt="" width="900" height="600" fetchpriority="high" /></a>}
+    {latest.image && <a href={latest.path} tabindex="-1" aria-hidden="true"><img src={latest.image} alt={altText[latest.image] ?? latest.heading} width="900" height="600" fetchpriority="high" /></a>}
     <div>
       <p class="post-date"><time datetime={latest.iso}>{formatDate(latest.iso)}</time></p>
       <h2><a href={latest.path}>{latest.heading}</a></h2>

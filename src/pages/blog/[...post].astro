@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import { posts, enhance, formatDate } from '../../lib/content';
+import { altText } from '../../data/alt-text';
 import { SITE } from '../../data/site';
 export function getStaticPaths() {
   return posts.map((post, index) => ({ params: { post: post.path.replace(/^\/blog\/|\/$/g, '') }, props: { post, newer: posts[index - 1] ?? null, older: posts[index + 1] ?? null } }));
@@ -11,7 +12,7 @@ const article = { '@context': 'https://schema.org', '@type': 'BlogPosting', head
 ---
 <Page title={post.metaTitle} description={description} path={post.path} heading={post.heading} layout="article" photo={false} ogType="article" image={post.image ?? undefined} schema={[article]} crumbs={[['Our Blog', '/blog/']]} meta={`By Brockport Smiles · ${formatDate(post.iso)}`}>
   <article>
-    {post.image && <figure class="article-image"><img src={post.image} alt="" width="1200" height="675" fetchpriority="high" /></figure>}
+    {post.image && <figure class="article-image"><img src={post.image} alt={altText[post.image] ?? post.heading} width="1200" height="675" fetchpriority="high" /></figure>}
     <div class="prose" set:html={enhance(post.html)} />
     <nav class="post-pager" aria-label="More Blog Posts">
       <div>{older && <a href={older.path}><span>Previous Post</span>{older.heading}</a>}</div>

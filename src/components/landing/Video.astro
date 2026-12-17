@@ -1,6 +1,7 @@
 ---
 import CallButton from './CallButton.astro';
 import type { Phone } from '../../data/landing';
+import { videoAlt } from '../../data/alt-text';
 interface Props { heading: string; text?: string; video: string; phone: Phone }
 const { heading, text, video, phone } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { heading, text, video, phone } = Astro.props;
     </div>
     <div class="embed embed-video" data-video={video} data-title={heading}>
       <div class="embed-facade">
-        <img src={`/images/video/${video}.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+        <img src={`/images/video/${video}.jpg`} alt={videoAlt(video)} width="480" height="360" loading="lazy" decoding="async" />
         <button type="button" class="embed-load">Play Video</button>
       </div>
     </div>

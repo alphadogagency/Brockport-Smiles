@@ -17,7 +17,7 @@ const size = (src: string | null) => (src && (sizes as Record<string, number[]>)
       <ul class="product-grid">
         {group.items.map(item => (
           <li class="product-card">
-            <a class="product-image" href={item.href} target="_blank" rel="noopener sponsored" tabindex="-1" aria-hidden="true">{item.image && <img src={item.image} alt="" width={size(item.image)[0]} height={size(item.image)[1]} loading="lazy" decoding="async" />}</a>
+            <a class="product-image" href={item.href} target="_blank" rel="noopener sponsored" tabindex="-1" aria-hidden="true">{item.image && <img src={item.image} alt={item.name} width={size(item.image)[0]} height={size(item.image)[1]} loading="lazy" decoding="async" />}</a>
             <h3>{item.name}</h3>
             <a class="text-link" href={item.href} target="_blank" rel="noopener sponsored" aria-label={`${item.cta}: ${item.name} (opens Amazon in a new tab)`}>{item.cta} <Icon /></a>
           </li>
