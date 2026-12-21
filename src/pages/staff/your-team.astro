@@ -2,9 +2,13 @@
 import Page from '../../layouts/Page.astro';
 import { pages } from '../../lib/content';
 import team from '../../data/team.json';
+import sizes from '../../data/image-sizes.json';
 const page = pages['/staff/your-team/'];
 // Preferred 2025 portraits supplied by the practice; members without one keep their current photo.
 const preferred = new Set(['Kellie', 'Savanah', 'Samantha', 'Kristina', 'Katie', 'Sara', 'Felicia', 'Mary', 'Tess', 'Toni', 'Anthony']);
+// A fun photo that is wider than the tall card is shown whole, over a soft blurred copy of itself, instead of being cropped.
+const sizeOf = (src?: string | null) => (src ? (sizes as Record<string, number[]>)[src] : undefined);
+const showsWhole = (src?: string | null) => { const size = sizeOf(src); return !!size && size[0] / size[1] > 0.8; };
 const portraitFor = (member: { name: string; portrait?: string | null }) => preferred.has(member.name) ? `/images/team/${member.name.toLowerCase()}.webp` : member.portrait;
 ---
 <Page title={page.title} description={page.description} path={page.path} heading={page.h1.trim()} layout="wide" photo={false}>
@@ -19,7 +23,8 @@ const portraitFor = (member: { name: string; portrait?: string | null }) => pref
           <div class="member-photo">
             <div class="frames">
               {member.portrait && <img src={portraitFor(member)} alt={`${member.name}, ${member.role} at Brockport Smiles`} width="307" height="461" loading="lazy" decoding="async" />}
-              {member.candid && <img class="candid-photo" src={member.candid} alt={`${member.name} away from the office`} width="307" height="461" loading="lazy" decoding="async" />}
+              {member.candid && showsWhole(member.candid) && <span class="candid-fill" aria-hidden="true" style={`background-image:url('${member.candid}')`}></span>}
+              {member.candid && <img class:list={['candid-photo', { 'shows-whole': showsWhole(member.candid) }]} src={member.candid} alt={`${member.name} away from the office`} width={sizeOf(member.candid)?.[0] ?? 307} height={sizeOf(member.candid)?.[1] ?? 461} loading="lazy" decoding="async" />}
             </div>
             {member.portrait && member.candid && <button type="button" class="photo-swap" aria-pressed="false"><span class="when-portrait">See {member.name}’s Fun Side</span><span class="when-candid">Back To The Portrait</span></button>}
           </div>
