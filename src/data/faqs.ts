@@ -6,6 +6,15 @@ const cost = 'We review your options and the costs with you before any treatment
 const anxious = 'Yes. We offer nitrous oxide and oral conscious sedation, and every sedated patient is monitored throughout the visit. Tell us how you feel about dental care and we will plan around it, without judgment.';
 
 export const faqs: Record<string, Faq[]> = {
+  // Curodont answers restate the maker's published descriptions (vVARDIS) and the practice's note that it now offers the treatment.
+  '/dental-care/curodont/': [
+    ['What Is Curodont?', 'Curodont is a drill-free, needle-free treatment for early-stage cavities. A liquid is applied to the tooth in our office to treat early decay before a filling is needed.'],
+    ['Does Curodont Use A Drill Or A Needle?', 'No. The maker describes Curodont as a drill-free and needle-free treatment. The liquid is applied to the tooth with a small sponge.'],
+    ['Can Curodont Treat Any Cavity?', 'No. Curodont is made for early decay, such as white spots or early cavities seen on an X-ray. A cavity that has already formed a hole still needs a filling or another restoration.'],
+    ['How Long Does Curodont Take?', 'The maker describes an application that takes as little as three minutes. Your visit also includes the exam and preparing the tooth.'],
+    ['What Should I Do After Curodont Treatment?', 'Do not eat, drink or rinse for 30 minutes afterward. Then keep up your normal brushing and flossing.'],
+    ['How Do I Find Out If Curodont Is Right For Me?', `An exam is the only way to know. ${consult}`],
+  ],
   '/dental-care/familygeneral-dentistry/': [
     ['Do You See Both Children And Adults?', 'Yes. Brockport Smiles provides dental care for every member of the family, adults and children alike, at our office at 133 State Street in Brockport.'],
     ['What Happens At A Dental Check-Up?', 'A check-up includes a professional cleaning, a dental exam and digital imaging when needed. We take time to listen to your concerns, assess your teeth and gums, and help you make informed decisions about your care.'],

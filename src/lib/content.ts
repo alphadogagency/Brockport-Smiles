@@ -2,11 +2,12 @@ import pagesData from '../data/pages.json';
 import postsData from '../data/posts.json';
 import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 import { describeImages, videoAlt } from '../data/alt-text';
+import { addedPages } from '../data/added-pages';
 
 export type LegacyPage = { path: string; title: string; description: string; robots: string; h1: string; html: string; words: number; hasForm?: boolean; after?: string };
 export type Post = { path: string; year: string; heading: string; metaTitle: string; date: string; iso: string; image: string | null; html: string; excerpt: string; words: number };
 
-export const pages = pagesData as unknown as Record<string, LegacyPage>;
+export const pages = { ...(pagesData as unknown as Record<string, LegacyPage>), ...addedPages };
 export const posts = postsData as unknown as Post[];
 
 const formSlot = `<div class="form-slot"><h2>Prefer To Talk It Through?</h2><p>Call our team and we will find a time that works for you. Our secure online request form is being connected to this page.</p><a class="button" href="${PHONE_HREF}">Call ${PHONE_DISPLAY}</a></div>`;

@@ -34,6 +34,7 @@ export type NavGroup = { label: string; href: string; id: string; wide?: boolean
 
 export const services: NavLink[] = [
   ['Family & General Dentistry', '/dental-care/familygeneral-dentistry/'],
+  ['Curodont®', '/dental-care/curodont/'],
   ['Dental Implants', '/dental-care/dental-implants/'],
   ['All-on-4®', '/services/all-on-4/'],
   ['All-on-6®', '/services/all-on-6/'],
